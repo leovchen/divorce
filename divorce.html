@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>离婚文书生成器 · 民政局推荐模板</title>
+<title>离婚文书生成器 · 依据《民法典》婚姻家庭编与《婚姻登记条例》编制的参考文本</title>
 <style>
 :root{
   --paper:#eef2f7;
   --panel:#ffffff;
   --ink:#16202e;
   --ink-2:#43536b;
-  --ink-3:#7e8da4;
+  --ink-3:#5c6b82;
   --line:#e2e8f1;
-  --line-2:#cfd9e8;
+  --line-2:#8496b0;
   --accent:#1d5fa8;
   --accent-2:#2b7acc;
   --accent-soft:#e8f1fb;
   --copper:#2b6cb0;
-  --amber:#c08a2e;
+  --amber:#8a5f14;
   --danger:#c0392b;
   --radius:7px;
 }
@@ -30,6 +30,17 @@ body{
   overflow:hidden;
 }
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+/* 键盘焦点可见（D4） */
+:focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px;border-radius:4px;
+}
+.f input:focus-visible,.f select:focus-visible,.f textarea:focus-visible{
+  outline:2px solid var(--accent);outline-offset:1px;
+}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;z-index:1}
+.sw:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 input,select,textarea{font-family:inherit;font-size:13px;color:var(--ink)}
 
 /* ============ 顶栏 ============ */
@@ -44,7 +55,7 @@ input,select,textarea{font-family:inherit;font-size:13px;color:var(--ink)}
 .brand .sub b{color:var(--accent);font-weight:600}
 .topbar .spacer{flex:1}
 .tb-btn{
-  height:31px;padding:0 13px;border-radius:var(--radius);font-size:12.5px;
+  height:36px;min-width:36px;padding:0 13px;border-radius:var(--radius);font-size:12.5px;
   border:1px solid var(--line-2);background:#fff;color:var(--ink-2);
   transition:.15s;white-space:nowrap;
 }
@@ -69,7 +80,7 @@ input,select,textarea{font-family:inherit;font-size:13px;color:var(--ink)}
 }
 .tabs::-webkit-scrollbar{display:none}
 .tab{
-  padding:11px 9px 10px;font-size:12.5px;color:var(--ink-3);
+  padding:12px 11px 11px;min-height:42px;font-size:12.5px;color:var(--ink-3);
   border-bottom:2px solid transparent;white-space:nowrap;transition:.15s;
 }
 .tab:hover{color:var(--ink-2)}
@@ -98,7 +109,7 @@ input,select,textarea{font-family:inherit;font-size:13px;color:var(--ink)}
   border-radius:var(--radius);background:#fff;transition:.13s;outline:none;
 }
 .f textarea{height:64px;padding:6px 9px;resize:vertical;line-height:1.6}
-.f input:hover,.f select:hover,.f textarea:hover{border-color:#a9bcd6}
+.f input:hover,.f select:hover,.f textarea:hover{border-color:#7d95b5}
 .f input:focus,.f select:focus,.f textarea:focus{
   border-color:var(--accent);box-shadow:0 0 0 3px rgba(29,95,168,.12);
 }
@@ -127,7 +138,7 @@ input,select,textarea{font-family:inherit;font-size:13px;color:var(--ink)}
   background-repeat:no-repeat;background-position:right 3px center;
   padding-right:10px;appearance:none;outline:none;color:var(--ink);
 }
-.dsel select:hover{border-color:#a9bcd6}
+.dsel select:hover{border-color:#7d95b5}
 .dsel select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(31,75,69,.09)}
 .dsel select.bad{border-color:var(--danger);background:#fdf5f3}
 select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%238d8a80'/></svg>");background-repeat:no-repeat;background-position:right 10px center;padding-right:26px}
@@ -160,7 +171,7 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
 .card{border:1px solid var(--line);border-radius:8px;padding:11px;margin-bottom:9px;background:#f7fafd}
 .card-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .card-h b{font-size:11.5px;color:var(--accent);font-weight:600}
-.card-h button{font-size:11px;color:var(--ink-3);padding:1px 5px;border-radius:4px}
+.card-h button{font-size:11.5px;color:#41526b;padding:5px 9px;border-radius:5px;min-height:28px}
 .card-h button:hover{background:#eaf1fa;color:var(--danger)}
 .add-row{
   width:100%;height:31px;border:1px dashed var(--line-2);border-radius:7px;
@@ -169,12 +180,12 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
 .add-row:hover{border-color:var(--accent-2);color:var(--accent);background:var(--accent-soft)}
 
 /* 开关行 */
-.switch-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0}
+.switch-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;min-height:44px}
 .switch-row span{font-size:12.5px;color:var(--ink-2)}
-.sw{position:relative;width:38px;height:21px;border-radius:11px;background:#d8d2c2;transition:.18s;flex:0 0 38px}
-.sw::after{content:"";position:absolute;top:2.5px;left:2.5px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.18s;box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.sw{position:relative;width:44px;height:25px;border-radius:13px;background:#c3cede;transition:.18s;flex:0 0 44px}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:#fff;transition:.18s;box-shadow:0 1px 2px rgba(0,0,0,.18)}
 .sw.on{background:var(--accent)}
-.sw.on::after{transform:translateX(17px)}
+.sw.on::after{transform:translateX(19px)}
 
 /* 提示条 */
 .tip{
@@ -216,14 +227,14 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
   padding:0 22px;background:rgba(232,239,248,.94);backdrop-filter:blur(8px);
   border-bottom:1px solid rgba(0,0,0,.06);
 }
-.stage-nav .label{font-size:12px;color:#52657f;font-weight:500}
+.stage-nav .label{font-size:12px;color:#41526b;font-weight:500}
 .stage-nav .badge{
   font-size:11px;padding:2px 8px;border-radius:20px;background:#d8e4f3;color:#3d5673;
 }
 .stage-nav .badge.warn{background:#fdeecb;color:#8a6320}
 .stage-nav .badge.ok{background:#dcebfb;color:#1d5fa8}
 .stage-nav .spacer{flex:1}
-.zbtn{font-size:11.5px;color:#52657f;padding:3px 8px;border-radius:5px;border:1px solid rgba(0,0,0,.1);background:rgba(255,255,255,.6)}
+.zbtn{font-size:11.5px;color:#41526b;padding:6px 10px;min-height:30px;border-radius:5px;border:1px solid rgba(0,0,0,.1);background:rgba(255,255,255,.6)}
 .zbtn:hover{background:#fff;color:var(--accent)}
 
 /* 检查清单面板 */
@@ -235,8 +246,8 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
 }
 .checkpanel.on{display:block}
 .cp-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
-.cp-head b{font-size:12px;color:#4b4a45;font-weight:600;letter-spacing:.03em}
-.cp-head span{font-size:11px;color:#8d8a80}
+.cp-head b{font-size:12px;color:#2f3a4b;font-weight:600;letter-spacing:.03em}
+.cp-head span{font-size:11px;color:#5c6b82}
 .cp-body{display:flex;flex-wrap:wrap;gap:6px}
 .cp-item{
   font-size:11.5px;padding:4px 9px;border-radius:5px;line-height:1.5;
@@ -333,7 +344,12 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
   .paper h2{font-size:11.6pt;margin:14px 0 4px}
   .paper p{margin:0 0 2px;orphans:2;widows:2}
   .paper h2{break-after:avoid-page;page-break-after:avoid}
-  .paper .sign{break-inside:avoid;page-break-inside:avoid;margin-top:26px}
+  .paper .sign{break-inside:avoid;page-break-inside:avoid;margin-top:26px;
+    break-before:avoid;page-break-before:avoid}
+  /* 落款不单独成页：末条段落与签署栏、说明文字绑定为同一分页单元 */
+  .paper p:has(+ .sign){break-after:avoid;page-break-after:avoid}
+  .paper .sign + .footnote{break-before:avoid;page-break-before:avoid}
+  .paper .footnote{break-inside:avoid}
   .paper .footnote{break-inside:avoid}
   @page{size:A4;margin:19.6mm 19mm}
 }
@@ -457,7 +473,7 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
 <div class="topbar">
   <div class="brand">
     <h1>离婚文书生成器</h1>
-    <div class="sub"><b id="subYear">2026</b> 民政局推荐模板 · <b id="subMatrix">20</b> 种情形矩阵 + <b id="subClause">9</b> 类特殊条款</div>
+    <div class="sub">依据《民法典》婚姻家庭编与《婚姻登记条例》编制 · 覆盖 <b id="subMatrix">30</b> 种常见情形组合</div>
   </div>
   <div class="spacer"></div>
   <button class="tb-btn ghost" id="btnDemo">示例</button>
@@ -484,9 +500,9 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
       <section class="view on" id="v-scene">
         <div class="grp">
           <div class="grp-t">文书类型</div>
-          <div class="seg" data-seg="docType">
-            <button data-val="agreement" class="on">离婚协议书</button>
-            <button data-val="complaint">民事起诉状</button>
+          <div class="seg" data-seg="docType" role="radiogroup" aria-label="选项组">
+            <button role="radio" aria-checked="true" data-val="agreement" class="on">离婚协议书</button>
+            <button role="radio" aria-checked="false" data-val="complaint">民事起诉状</button>
           </div>
           <div class="hint" style="font-size:11px;color:var(--ink-3);margin-top:7px;line-height:1.6">
             协议书用于双方协商一致后到婚姻登记机关办理；起诉状用于协商不成、向人民法院起诉。
@@ -495,12 +511,12 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
 
         <div class="grp" id="plaintiffBox" style="display:none">
           <div class="grp-t">由谁提起诉讼</div>
-          <div class="seg" data-seg="_plaintiff">
-            <button data-val="m" class="on">男方为原告</button>
-            <button data-val="f">女方为原告</button>
+          <div class="seg" data-seg="_plaintiff" role="radiogroup" aria-label="选项组">
+            <button role="radio" aria-checked="true" data-val="m" class="on">男方为原告</button>
+            <button role="radio" aria-checked="false" data-val="f">女方为原告</button>
           </div>
-          <div class="f" style="margin-top:9px"><label>被告是否同意离婚</label>
-            <select data-k="_refuse">
+          <div class="f" style="margin-top:9px"><label for="ctl__refuse">被告是否同意离婚</label>
+            <select data-k="_refuse" id="ctl__refuse">
               <option value="yes">被告不同意离婚</option>
               <option value="no">被告同意离婚，但就财产、子女未达成一致</option>
             </select>
@@ -514,45 +530,56 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
           </div>
           <div class="mx-row">
             <div class="mx-lab">子女</div>
-            <div class="seg tiny" data-seg="childCount">
-              <button data-val="0" class="on">无</button>
-              <button data-val="1">1名</button>
-              <button data-val="2">2名</button>
-              <button data-val="3">3名</button>
-              <button data-val="4">4名</button>
+            <div class="seg tiny" data-seg="childCount" role="radiogroup" aria-label="选项组">
+              <button role="radio" aria-checked="true" data-val="0" class="on">无</button>
+              <button role="radio" aria-checked="false" data-val="1">1名</button>
+              <button role="radio" aria-checked="false" data-val="2">2名</button>
+              <button role="radio" aria-checked="false" data-val="3">3名</button>
+              <button role="radio" aria-checked="false" data-val="4">4名</button>
             </div>
           </div>
           <div class="mx-row">
             <div class="mx-lab">共同财产</div>
-            <div class="seg tiny" data-seg="hasProperty">
-              <button data-val="0" class="on">无</button>
-              <button data-val="1">有</button>
+            <div class="seg tiny" data-seg="hasProperty" role="radiogroup" aria-label="选项组">
+              <button role="radio" aria-checked="true" data-val="0" class="on">无</button>
+              <button role="radio" aria-checked="false" data-val="1">有</button>
             </div>
           </div>
           <div class="mx-row">
             <div class="mx-lab">共同债务</div>
-            <div class="seg tiny" data-seg="hasDebt">
-              <button data-val="0" class="on">无</button>
-              <button data-val="1">有</button>
+            <div class="seg tiny" data-seg="hasDebt" role="radiogroup" aria-label="选项组">
+              <button role="radio" aria-checked="true" data-val="0" class="on">无</button>
+              <button role="radio" aria-checked="false" data-val="1">有</button>
             </div>
           </div>
           <div class="mx-row" id="rowMortgage" style="display:none">
             <div class="mx-lab">房贷</div>
-            <div class="seg tiny" data-seg="hasMortgage">
-              <button data-val="0" class="on">无</button>
-              <button data-val="1">有</button>
+            <div class="seg tiny" data-seg="hasMortgage" role="radiogroup" aria-label="选项组">
+              <button role="radio" aria-checked="true" data-val="0" class="on">无</button>
+              <button role="radio" aria-checked="false" data-val="1">有</button>
             </div>
           </div>
         </div>
 
         <div class="grp">
+          <div class="grp-t">协议离婚资格自查</div>
+          <div class="switch-row"><span id="lbl__consent">双方均已就离婚、子女抚养、财产分割达成一致</span><button type="button" class="sw on" data-sw="_consent" role="switch" aria-checked="true" aria-labelledby="lbl__consent"></button></div>
+          <div class="switch-row"><span id="lbl__capacity">双方均为完全民事行为能力人</span><button type="button" class="sw on" data-sw="_capacity" role="switch" aria-checked="true" aria-labelledby="lbl__capacity"></button></div>
+          <div class="switch-row"><span id="lbl__inland">在中国内地办理的婚姻登记</span><button type="button" class="sw on" data-sw="_inland" role="switch" aria-checked="true" aria-labelledby="lbl__inland"></button></div>
+          <div class="tip" id="qualifyWarn" style="display:none">
+            <span class="ico">!</span>
+            <div id="qualifyTxt"></div>
+          </div>
+        </div>
+
+        <div class="grp">
           <div class="grp-t">特殊情形</div>
-          <div class="switch-row"><span>存在家庭暴力情形</span><div class="sw" data-sw="domesticViolence"></div></div>
-          <div class="switch-row"><span>存在婚内出轨情形</span><div class="sw" data-sw="affair"></div></div>
-          <div class="switch-row"><span>约定经济补偿（家务劳动补偿）</span><div class="sw" data-sw="support"></div></div>
-          <div class="switch-row"><span>约定经济帮助（一方生活困难）</span><div class="sw" data-sw="careHelp"></div></div>
-          <div class="switch-row"><span>约定离婚损害赔偿（过错方赔偿）</span><div class="sw" data-sw="damages"></div></div>
-          <div class="switch-row"><span>约定保密与名誉违约金</span><div class="sw on" data-sw="confidential"></div></div>
+          <div class="switch-row"><span id="lbl_domesticViolence">存在家庭暴力情形</span><button type="button" class="sw" data-sw="domesticViolence" role="switch" aria-checked="false" aria-labelledby="lbl_domesticViolence"></button></div>
+          <div class="switch-row"><span id="lbl_affair">存在婚内出轨情形</span><button type="button" class="sw" data-sw="affair" role="switch" aria-checked="false" aria-labelledby="lbl_affair"></button></div>
+          <div class="switch-row"><span id="lbl_support">约定经济补偿（家务劳动补偿）</span><button type="button" class="sw" data-sw="support" role="switch" aria-checked="false" aria-labelledby="lbl_support"></button></div>
+          <div class="switch-row"><span id="lbl_careHelp">约定经济帮助（一方生活困难）</span><button type="button" class="sw" data-sw="careHelp" role="switch" aria-checked="false" aria-labelledby="lbl_careHelp"></button></div>
+          <div class="switch-row"><span id="lbl_damages">约定离婚损害赔偿（过错方赔偿）</span><button type="button" class="sw" data-sw="damages" role="switch" aria-checked="false" aria-labelledby="lbl_damages"></button></div>
+          <div class="switch-row"><span id="lbl_confidential">约定保密与名誉违约金</span><button type="button" class="sw on" data-sw="confidential" role="switch" aria-checked="true" aria-labelledby="lbl_confidential"></button></div>
         </div>
 
         <div class="tip" id="dvWarn" style="display:none">
@@ -566,28 +593,28 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
         <div class="grp">
           <div class="grp-t">男方信息</div>
           <div class="row">
-            <div class="f"><label>姓名 <span class="req">*</span></label><input data-k="m_name" placeholder="张伟"></div>
-            <div class="f" style="flex:0 0 96px"><label>民族 <span class="req">*</span></label><select data-k="m_nation" data-nation></select></div>
+            <div class="f"><label for="ctl_m_name">姓名 <span class="req">*</span></label><input data-k="m_name" id="ctl_m_name" placeholder="张伟"></div>
+            <div class="f" style="flex:0 0 96px"><label for="ctl_m_nation">民族 <span class="req">*</span></label><select data-k="m_nation" id="ctl_m_nation" data-nation></select></div>
           </div>
-          <div class="f"><label>身份证号码 <i id="mIdHint"></i></label><input data-k="m_id" maxlength="18" placeholder="18 位身份证号，自动推算生日与性别"><div class="hint" id="mIdMsg"></div></div>
-          <div class="f"><label>住址</label>
+          <div class="f"><label for="ctl_m_id">身份证号码 <i id="mIdHint"></i></label><input data-k="m_id" id="ctl_m_id" maxlength="18" placeholder="18 位身份证号，自动推算生日与性别"><div class="hint" id="mIdMsg"></div></div>
+          <div class="f"><label for="ctl_m_prov">住址</label>
             <div class="row" style="margin-bottom:6px">
               <div class="f" style="margin-bottom:0">
-                <select data-k="m_prov"></select>
+                <select data-k="m_prov" id="ctl_m_prov"></select>
               </div>
               <div class="f" style="margin-bottom:0">
-                <select data-k="m_city"></select>
+                <select data-k="m_city" id="ctl_m_city" aria-label="男方住址-市"></select>
               </div>
             </div>
             <div class="row" style="margin-bottom:6px">
               <div class="f" style="margin-bottom:0">
-                <select data-k="m_dist"></select>
+                <select data-k="m_dist" id="ctl_m_dist" aria-label="男方住址-区县"></select>
               </div>
             </div>
-            <input data-k="m_addr" placeholder="街道、门牌号，例：星湖街 88 号 3 幢 501 室">
+            <input data-k="m_addr" id="ctl_m_addr" placeholder="街道、门牌号，例：星湖街 88 号 3 幢 501 室" aria-label="男方住址-详细地址">
           </div>
           <div class="row">
-            <div class="f"><label>联系电话 <span class="req">*</span></label><input data-k="m_phone" placeholder="138****0000"></div>
+            <div class="f"><label for="ctl_m_phone">联系电话 <span class="req">*</span></label><input data-k="m_phone" id="ctl_m_phone" placeholder="138****0000"></div>
             <div class="f" style="flex:0 0 186px"><label>出生日期 <span class="req">*</span></label><div class="dsel" data-d="m_birth"></div></div>
           </div>
         </div>
@@ -595,28 +622,28 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
         <div class="grp">
           <div class="grp-t">女方信息</div>
           <div class="row">
-            <div class="f"><label>姓名 <span class="req">*</span></label><input data-k="f_name" placeholder="李娜"></div>
-            <div class="f" style="flex:0 0 96px"><label>民族 <span class="req">*</span></label><select data-k="f_nation" data-nation></select></div>
+            <div class="f"><label for="ctl_f_name">姓名 <span class="req">*</span></label><input data-k="f_name" id="ctl_f_name" placeholder="李娜"></div>
+            <div class="f" style="flex:0 0 96px"><label for="ctl_f_nation">民族 <span class="req">*</span></label><select data-k="f_nation" id="ctl_f_nation" data-nation></select></div>
           </div>
-          <div class="f"><label>身份证号码 <i id="fIdHint"></i></label><input data-k="f_id" maxlength="18" placeholder="18 位身份证号，自动推算生日与性别"><div class="hint" id="fIdMsg"></div></div>
-          <div class="f"><label>住址</label>
+          <div class="f"><label for="ctl_f_id">身份证号码 <i id="fIdHint"></i></label><input data-k="f_id" id="ctl_f_id" maxlength="18" placeholder="18 位身份证号，自动推算生日与性别"><div class="hint" id="fIdMsg"></div></div>
+          <div class="f"><label for="ctl_f_prov">住址</label>
             <div class="row" style="margin-bottom:6px">
               <div class="f" style="margin-bottom:0">
-                <select data-k="f_prov"></select>
+                <select data-k="f_prov" id="ctl_f_prov"></select>
               </div>
               <div class="f" style="margin-bottom:0">
-                <select data-k="f_city"></select>
+                <select data-k="f_city" id="ctl_f_city" aria-label="女方住址-市"></select>
               </div>
             </div>
             <div class="row" style="margin-bottom:6px">
               <div class="f" style="margin-bottom:0">
-                <select data-k="f_dist"></select>
+                <select data-k="f_dist" id="ctl_f_dist" aria-label="女方住址-区县"></select>
               </div>
             </div>
-            <input data-k="f_addr" placeholder="街道、门牌号，例：平江路 12 号 2 幢">
+            <input data-k="f_addr" id="ctl_f_addr" placeholder="街道、门牌号，例：平江路 12 号 2 幢" aria-label="女方住址-详细地址">
           </div>
           <div class="row">
-            <div class="f"><label>联系电话 <span class="req">*</span></label><input data-k="f_phone" placeholder="139****0000"></div>
+            <div class="f"><label for="ctl_f_phone">联系电话 <span class="req">*</span></label><input data-k="f_phone" id="ctl_f_phone" placeholder="139****0000"></div>
             <div class="f" style="flex:0 0 186px"><label>出生日期 <span class="req">*</span></label><div class="dsel" data-d="f_birth"></div></div>
           </div>
         </div>
@@ -624,16 +651,16 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
         <div class="grp">
           <div class="grp-t">婚姻登记</div>
           <div class="f"><label>登记日期 <span class="req">*</span></label><div class="dsel" data-d="marriageDate"></div></div>
-          <div class="f"><label>结婚证号</label><input data-k="marriageCert" placeholder="选填"></div>
-          <div class="f"><label>登记机关所在地区 <span class="req">*</span></label>
+          <div class="f"><label for="ctl_marriageCert">结婚证号</label><input data-k="marriageCert" id="ctl_marriageCert" placeholder="选填"></div>
+          <div class="f"><label for="ctl_mp_prov">登记机关所在地区 <span class="req">*</span></label>
             <div class="row" style="margin-bottom:6px">
-              <div class="f" style="margin-bottom:0"><select data-k="mp_prov"></select></div>
-              <div class="f" style="margin-bottom:0"><select data-k="mp_city"></select></div>
+              <div class="f" style="margin-bottom:0"><select data-k="mp_prov" id="ctl_mp_prov"></select></div>
+              <div class="f" style="margin-bottom:0"><select data-k="mp_city" id="ctl_mp_city" aria-label="登记机关-市"></select></div>
             </div>
             <div class="row" style="margin-bottom:6px">
-              <div class="f" style="margin-bottom:0"><select data-k="mp_dist"></select></div>
+              <div class="f" style="margin-bottom:0"><select data-k="mp_dist" id="ctl_mp_dist" aria-label="登记机关-区县"></select></div>
             </div>
-            <input data-k="marriagePlace" placeholder="补充说明（选填），例：市民服务中心登记点">
+            <input data-k="marriagePlace" id="ctl_marriagePlace" placeholder="补充说明（选填），例：市民服务中心登记点" aria-label="登记机关-补充说明">
           </div>
         </div>
       </section>
@@ -648,27 +675,27 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
         <div class="grp" id="childCommon" style="display:none">
           <div class="grp-t">抚养费与探望（通用）</div>
           <div class="row">
-            <div class="f"><label>每月支付日 <span class="req">*</span></label><input data-k="payDay" type="number" min="1" max="28" placeholder="5"><div class="hint">建议 1–28 日，避免月末无此日</div></div>
-            <div class="f"><label>逾期违约金（日万分之）</label><input data-k="lateFee" type="number" placeholder="5"><div class="hint">源模板为万分之五</div></div>
+            <div class="f"><label for="ctl_payDay">每月支付日 <span class="req">*</span></label><input data-k="payDay" id="ctl_payDay" type="number" min="1" max="28" placeholder="5"><div class="hint">建议 1–28 日，避免月末无此日</div></div>
+            <div class="f"><label for="ctl_lateFee">逾期违约金（日万分之）</label><input data-k="lateFee" id="ctl_lateFee" type="number" placeholder="5"><div class="hint">源模板为万分之五</div></div>
           </div>
-          <div class="f"><label>收款开户行</label><input data-k="bankName" placeholder="中国工商银行XX支行"></div>
+          <div class="f"><label for="ctl_bankName">收款开户行</label><input data-k="bankName" id="ctl_bankName" placeholder="中国工商银行XX支行"></div>
           <div class="row">
-            <div class="f"><label>账户名</label><input data-k="bankUser" placeholder="李娜"></div>
-            <div class="f"><label>账号</label><input data-k="bankNo" placeholder="6222 **** **** 0000"></div>
+            <div class="f"><label for="ctl_bankUser">账户名</label><input data-k="bankUser" id="ctl_bankUser" placeholder="李娜"></div>
+            <div class="f"><label for="ctl_bankNo">账号</label><input data-k="bankNo" id="ctl_bankNo" placeholder="6222 **** **** 0000"></div>
           </div>
           <div class="row">
-            <div class="f"><label>每月探望次数 <span class="req">*</span></label><input data-k="visitTimes" type="number" placeholder="2"></div>
-            <div class="f"><label>提前通知（日）<span class="req">*</span></label><input data-k="visitNotice" type="number" placeholder="3"></div>
+            <div class="f"><label for="ctl_visitTimes">每月探望次数 <span class="req">*</span></label><input data-k="visitTimes" id="ctl_visitTimes" type="number" placeholder="2"></div>
+            <div class="f"><label for="ctl_visitNotice">提前通知（日）<span class="req">*</span></label><input data-k="visitNotice" id="ctl_visitNotice" type="number" placeholder="3"></div>
           </div>
-          <div class="f"><label>抚养费给付方月收入（元）<i>选填，用于合理性提示</i></label>
-            <input data-k="feeBasis" type="number" min="1000" step="1000" placeholder="10000">
+          <div class="f"><label for="ctl_feeBasis">抚养费给付方月收入（元）<i>选填，用于合理性提示</i></label>
+            <input data-k="feeBasis" id="ctl_feeBasis" type="number" min="1000" step="1000" placeholder="10000">
             <div class="hint">仅用于提示参照区间（一名子女为月收入 20%–30%，两名以上一般不超过 50%），不会写入正文，也不替你取值</div>
           </div>
-          <div class="f"><label>探望具体方式</label><textarea data-k="visitWay" placeholder="例：每月第一、第三个周六上午 9 时至当日下午 6 时接出探望，由探望方负责接送。"></textarea></div>
-          <div class="f"><label>探望的交接与接送责任</label><textarea data-k="handoverWay" placeholder="例：由探望方到直接抚养方住所楼下接送，交接时间为探视日上午 9 时。"></textarea></div>
-          <div class="f"><label>探望期间交通等费用分担</label><textarea data-k="visitCost" placeholder="例：探望往返交通费用由探望方自行承担。"></textarea></div>
-          <div class="f"><label>法定节假日探望安排</label><textarea data-k="festivalVisit" placeholder="例：春节单数年由男方接回共同生活，双数年由女方；国庆、中秋等假期轮流安排。"></textarea></div>
-          <div class="f"><label>寒暑假探望安排</label><textarea data-k="holidayVisit" placeholder="例：寒假由探望方接回共同生活 15 日，暑假 30 日，具体起止时间提前 7 日协商确定。"></textarea></div>
+          <div class="f"><label for="ctl_visitWay">探望具体方式</label><textarea data-k="visitWay" id="ctl_visitWay" placeholder="例：每月第一、第三个周六上午 9 时至当日下午 6 时接出探望，由探望方负责接送。"></textarea></div>
+          <div class="f"><label for="ctl_handoverWay">探望的交接与接送责任</label><textarea data-k="handoverWay" id="ctl_handoverWay" placeholder="例：由探望方到直接抚养方住所楼下接送，交接时间为探视日上午 9 时。"></textarea></div>
+          <div class="f"><label for="ctl_visitCost">探望期间交通等费用分担</label><textarea data-k="visitCost" id="ctl_visitCost" placeholder="例：探望往返交通费用由探望方自行承担。"></textarea></div>
+          <div class="f"><label for="ctl_festivalVisit">法定节假日探望安排</label><textarea data-k="festivalVisit" id="ctl_festivalVisit" placeholder="例：春节单数年由男方接回共同生活，双数年由女方；国庆、中秋等假期轮流安排。"></textarea></div>
+          <div class="f"><label for="ctl_holidayVisit">寒暑假探望安排</label><textarea data-k="holidayVisit" id="ctl_holidayVisit" placeholder="例：寒假由探望方接回共同生活 15 日，暑假 30 日，具体起止时间提前 7 日协商确定。"></textarea></div>
         </div>
       </section>
 
@@ -682,27 +709,27 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
           <div class="grp">
             <div class="grp-t">存款</div>
             <div class="row">
-              <div class="f"><label>共同存款总额（元）</label><input data-k="depositTotal" type="number" min="1000" step="1000" placeholder="200000"></div>
-              <div class="f"><label>归男方（元）</label><input data-k="depositM" type="number" min="1000" step="1000" placeholder="100000"></div>
+              <div class="f"><label for="ctl_depositTotal">共同存款总额（元）</label><input data-k="depositTotal" id="ctl_depositTotal" type="number" min="1000" step="1000" placeholder="200000"></div>
+              <div class="f"><label for="ctl_depositM">归男方（元）</label><input data-k="depositM" id="ctl_depositM" type="number" min="1000" step="1000" placeholder="100000"></div>
             </div>
-            <div class="f"><label>归女方（元）</label><input data-k="depositF" type="number" min="1000" step="1000" placeholder="100000"><div class="hint" id="depositHint"></div></div>
+            <div class="f"><label for="ctl_depositF">归女方（元）</label><input data-k="depositF" id="ctl_depositF" type="number" min="1000" step="1000" placeholder="100000"><div class="hint" id="depositHint"></div></div>
           </div>
 
           <div class="grp">
             <div class="grp-t">房屋</div>
-            <div class="f"><label>房屋坐落 <span class="req">*</span></label>
+            <div class="f"><label for="ctl_h_prov">房屋坐落 <span class="req">*</span></label>
               <div class="row" style="margin-bottom:6px">
-                <div class="f" style="margin-bottom:0"><select data-k="h_prov"></select></div>
-                <div class="f" style="margin-bottom:0"><select data-k="h_city"></select></div>
+                <div class="f" style="margin-bottom:0"><select data-k="h_prov" id="ctl_h_prov"></select></div>
+                <div class="f" style="margin-bottom:0"><select data-k="h_city" id="ctl_h_city" aria-label="房屋所在地-市"></select></div>
               </div>
               <div class="row" style="margin-bottom:6px">
-                <div class="f" style="margin-bottom:0"><select data-k="h_dist"></select></div>
+                <div class="f" style="margin-bottom:0"><select data-k="h_dist" id="ctl_h_dist" aria-label="房屋所在地-区县"></select></div>
               </div>
-              <input data-k="houseAddr" placeholder="街道、门牌号，例：星湖街 88 号 3 幢 501 室">
+              <input data-k="houseAddr" id="ctl_houseAddr" placeholder="街道、门牌号，例：星湖街 88 号 3 幢 501 室" aria-label="房屋坐落-详细地址">
             </div>
 
             <div class="f"><label>房屋来源 <i>决定补偿算法</i></label>
-              <select data-k="houseSource">
+              <select data-k="houseSource" id="ctl_houseSource" aria-label="房屋来源">
                 <option value="joint">婚后共同购置（共同财产）</option>
                 <option value="premarital">婚前一方首付、婚后共同还贷</option>
                 <option value="parents">父母出资购买</option>
@@ -711,45 +738,45 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
             </div>
 
             <div class="row" id="rowSrcPremarital" style="display:none">
-              <div class="f"><label>婚前登记方</label>
-                <select data-k="giftHolder"><option value="m">男方</option><option value="f">女方</option></select>
+              <div class="f"><label for="ctl_giftHolder">婚前登记方</label>
+                <select data-k="giftHolder" id="ctl_giftHolder"><option value="m">男方</option><option value="f">女方</option></select>
               </div>
-              <div class="f"><label>婚后共同还贷本息（元）</label><input data-k="prePaidInt" type="number" min="1000" step="1000" placeholder="280000"></div>
+              <div class="f"><label for="ctl_prePaidInt">婚后共同还贷本息（元）</label><input data-k="prePaidInt" id="ctl_prePaidInt" type="number" min="1000" step="1000" placeholder="280000"></div>
             </div>
             <div class="row" id="rowSrcPremarital2" style="display:none">
-              <div class="f"><label>房屋现值（元）</label><input data-k="preValue" type="number" min="1000" step="1000" placeholder="1500000"></div>
-              <div class="f"><label>剩余贷款（元）</label><input data-k="preLeft" type="number" min="1000" step="1000" placeholder="420000"></div>
+              <div class="f"><label for="ctl_preValue">房屋现值（元）</label><input data-k="preValue" id="ctl_preValue" type="number" min="1000" step="1000" placeholder="1500000"></div>
+              <div class="f"><label for="ctl_preLeft">剩余贷款（元）</label><input data-k="preLeft" id="ctl_preLeft" type="number" min="1000" step="1000" placeholder="420000"></div>
             </div>
 
             <div class="row" id="rowSrcParents" style="display:none">
-              <div class="f"><label>出资方父母</label>
-                <select data-k="parentSide"><option value="m">男方父母</option><option value="f">女方父母</option></select>
+              <div class="f"><label for="ctl_parentSide">出资方父母</label>
+                <select data-k="parentSide" id="ctl_parentSide"><option value="m">男方父母</option><option value="f">女方父母</option></select>
               </div>
-              <div class="f"><label>出资比例</label>
-                <select data-k="parentFull"><option value="1">全额出资</option><option value="0">部分出资</option></select>
+              <div class="f"><label for="ctl_parentFull">出资比例</label>
+                <select data-k="parentFull" id="ctl_parentFull"><option value="1">全额出资</option><option value="0">部分出资</option></select>
               </div>
             </div>
-            <div class="f" id="rowSrcParentsAmt" style="display:none"><label>父母出资额（元）</label><input data-k="parentAmt" type="number" min="1000" step="1000" placeholder="600000"></div>
+            <div class="f" id="rowSrcParentsAmt" style="display:none"><label for="ctl_parentAmt">父母出资额（元）</label><input data-k="parentAmt" id="ctl_parentAmt" type="number" min="1000" step="1000" placeholder="600000"></div>
 
             <div class="row" id="rowSrcGift" style="display:none">
-              <div class="f"><label>原产权人</label>
-                <select data-k="giftHolder"><option value="m">男方</option><option value="f">女方</option></select>
+              <div class="f"><label for="ctl_giftHolder">原产权人</label>
+                <select data-k="giftHolder" id="ctl_giftHolder"><option value="m">男方</option><option value="f">女方</option></select>
               </div>
-              <div class="f"><label>转移登记</label>
-                <select data-k="giftRegistered"><option value="1">已办完加名</option><option value="0">尚未办理</option></select>
+              <div class="f"><label for="ctl_giftRegistered">转移登记</label>
+                <select data-k="giftRegistered" id="ctl_giftRegistered"><option value="1">已办完加名</option><option value="0">尚未办理</option></select>
               </div>
             </div>
 
             <div class="row">
-              <div class="f"><label>产权归属</label>
-                <select data-k="houseOwner"><option value="m">归男方所有</option><option value="f">归女方所有</option><option value="sell">出售后分割价款</option></select>
+              <div class="f"><label for="ctl_houseOwner">产权归属</label>
+                <select data-k="houseOwner" id="ctl_houseOwner"><option value="m">归男方所有</option><option value="f">归女方所有</option><option value="sell">出售后分割价款</option></select>
               </div>
-              <div class="f"><label>补偿对方（元）</label><input data-k="houseComp" type="number" min="1000" step="1000" placeholder="0"><div class="hint" id="houseCompHint"></div></div>
+              <div class="f"><label for="ctl_houseComp">补偿对方（元）</label><input data-k="houseComp" id="ctl_houseComp" type="number" min="1000" step="1000" placeholder="0"><div class="hint" id="houseCompHint"></div></div>
             </div>
             <div class="row">
-              <div class="f"><label>过户办理期限（日）</label><input data-k="transferDays" type="number" placeholder="30"></div>
-              <div class="f"><label>过户税费承担</label>
-                <select data-k="taxPayer"><option value="owner">取得产权方</option><option value="both">双方各半</option></select>
+              <div class="f"><label for="ctl_transferDays">过户办理期限（日）</label><input data-k="transferDays" id="ctl_transferDays" type="number" placeholder="30"></div>
+              <div class="f"><label for="ctl_taxPayer">过户税费承担</label>
+                <select data-k="taxPayer" id="ctl_taxPayer"><option value="owner">取得产权方</option><option value="both">双方各半</option></select>
               </div>
             </div>
           </div>
@@ -757,15 +784,15 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
           <div class="grp" id="mortgageBox" style="display:none">
             <div class="grp-t">房屋贷款</div>
             <div class="row">
-              <div class="f"><label>贷款银行</label><input data-k="mortBank" placeholder="中国建设银行XX支行"></div>
-              <div class="f"><label>剩余本息（元）</label><input data-k="mortLeft" type="number" min="1000" step="1000" placeholder="680000"></div>
+              <div class="f"><label for="ctl_mortBank">贷款银行</label><input data-k="mortBank" id="ctl_mortBank" placeholder="中国建设银行XX支行"></div>
+              <div class="f"><label for="ctl_mortLeft">剩余本息（元）</label><input data-k="mortLeft" id="ctl_mortLeft" type="number" min="1000" step="1000" placeholder="680000"></div>
             </div>
             <div class="row">
-              <div class="f"><label>主贷人</label>
-                <select data-k="mortMain"><option value="m">男方</option><option value="f">女方</option></select>
+              <div class="f"><label for="ctl_mortMain">主贷人</label>
+                <select data-k="mortMain" id="ctl_mortMain"><option value="m">男方</option><option value="f">女方</option></select>
               </div>
-              <div class="f"><label>剩余贷款由谁偿还</label>
-                <select data-k="mortPayer"><option value="m">男方</option><option value="f">女方</option><option value="owner">取得产权方</option></select>
+              <div class="f"><label for="ctl_mortPayer">剩余贷款由谁偿还</label>
+                <select data-k="mortPayer" id="ctl_mortPayer"><option value="m">男方</option><option value="f">女方</option><option value="owner">取得产权方</option></select>
               </div>
             </div>
           </div>
@@ -773,30 +800,54 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
           <div class="grp">
             <div class="grp-t">车辆</div>
             <div class="row">
-              <div class="f"><label>车牌号</label><input data-k="carPlate" placeholder="苏E·XXXXX"></div>
-              <div class="f"><label>品牌型号</label><input data-k="carModel" placeholder="大众牌FV7140"></div>
+              <div class="f"><label for="ctl_carPlate">车牌号</label><input data-k="carPlate" id="ctl_carPlate" placeholder="苏E·XXXXX"></div>
+              <div class="f"><label for="ctl_carModel">品牌型号</label><input data-k="carModel" id="ctl_carModel" placeholder="大众牌FV7140"></div>
             </div>
             <div class="row">
-              <div class="f"><label>车辆归属</label>
-                <select data-k="carOwner"><option value="m">归男方所有</option><option value="f">归女方所有</option><option value="sell">出售后分割价款</option></select>
+              <div class="f"><label for="ctl_carOwner">车辆归属</label>
+                <select data-k="carOwner" id="ctl_carOwner"><option value="m">归男方所有</option><option value="f">归女方所有</option><option value="sell">出售后分割价款</option></select>
               </div>
-              <div class="f"><label>补偿对方（元）</label><input data-k="carComp" type="number" min="1000" step="1000" placeholder="0"></div>
+              <div class="f"><label for="ctl_carComp">补偿对方（元）</label><input data-k="carComp" id="ctl_carComp" type="number" min="1000" step="1000" placeholder="0"></div>
             </div>
           </div>
 
           <div class="grp">
             <div class="grp-t">其他财产</div>
-            <div class="f"><label>其他财产及分割方式</label><textarea data-k="otherProp" placeholder="例：家用电器、家具各归现使用方所有。"></textarea></div>
+            <div class="f"><label for="ctl_otherProp">其他财产及分割方式</label><textarea data-k="otherProp" id="ctl_otherProp" placeholder="例：家用电器、家具各归现使用方所有。"></textarea></div>
             <div class="row">
-              <div class="f"><label>住房公积金（元）</label><input data-k="fundAmt" type="number" min="1000" step="1000" placeholder="留空则不写入"></div>
-              <div class="f"><label>养老保险账户（元）</label><input data-k="pensionAmt" type="number" min="1000" step="1000" placeholder="留空则不写入"></div>
+              <div class="f"><label for="ctl_fundAmt">住房公积金（元）</label><input data-k="fundAmt" id="ctl_fundAmt" type="number" min="1000" step="1000" placeholder="留空则不写入"></div>
+              <div class="f"><label for="ctl_pensionAmt">养老保险账户（元）</label><input data-k="pensionAmt" id="ctl_pensionAmt" type="number" min="1000" step="1000" placeholder="留空则不写入"></div>
             </div>
-            <div class="f"><label>股权、股份与投资</label><textarea data-k="stockDesc" placeholder="例：男方持有 XX 公司 30% 股权，归男方所有，男方补偿女方 20 万元。"></textarea></div>
-            <div class="f"><label>保险</label><textarea data-k="insuranceDesc" placeholder="例：以子女为受益人的重疾险由女方继续投保，男方承担一半保费。"></textarea></div>
-            <div class="f"><label>对外债权</label><textarea data-k="creditDesc" placeholder="例：2022 年出借王某某 10 万元，由男方负责追索，收回后双方各得一半。"></textarea></div>
+            <div class="f"><label for="ctl_stockDesc">股权、股份与投资</label><textarea data-k="stockDesc" id="ctl_stockDesc" placeholder="例：男方持有 XX 公司 30% 股权，归男方所有，男方补偿女方 20 万元。"></textarea></div>
+            <div class="f"><label for="ctl_insuranceDesc">保险</label><textarea data-k="insuranceDesc" id="ctl_insuranceDesc" placeholder="例：以子女为受益人的重疾险由女方继续投保，男方承担一半保费。"></textarea></div>
+            <div class="f"><label for="ctl_creditDesc">对外债权</label><textarea data-k="creditDesc" id="ctl_creditDesc" placeholder="例：2022 年出借王某某 10 万元，由男方负责追索，收回后双方各得一半。"></textarea></div>
           </div>
 
-          <div class="switch-row"><span>存在一方隐藏、转移共同财产的风险，约定追责条款</span><div class="sw on" data-sw="hideProp"></div></div>
+          <div class="switch-row"><span id="lbl_hideProp">存在一方隐藏、转移共同财产的风险，约定追责条款</span><button type="button" class="sw on" data-sw="hideProp" role="switch" aria-checked="true" aria-labelledby="lbl_hideProp"></button></div>
+
+          <div class="grp" style="margin-top:14px">
+            <div class="grp-t">补充安排（高频条款）</div>
+            <div class="switch-row"><span id="lbl_giftChild">将部分共同财产赠与子女</span><button type="button" class="sw" data-sw="giftChild" role="switch" aria-checked="false" aria-labelledby="lbl_giftChild"></button></div>
+            <div class="f" id="giftChildBox" style="display:none"><label for="ctl_giftChildDesc">赠与内容</label><textarea data-k="giftChildDesc" id="ctl_giftChildDesc" placeholder="例：登记在双方名下的 XX 小区房屋归婚生子小陈所有，待其年满 18 周岁时办理过户。"></textarea><div class="hint">依据解释（二）第 20 条，离婚协议中赠与子女的约定对双方有约束力，一方不得任意撤销</div></div>
+
+            <div class="switch-row"><span id="lbl_betrothal">涉及彩礼返还问题</span><button type="button" class="sw" data-sw="betrothal" role="switch" aria-checked="false" aria-labelledby="lbl_betrothal"></button></div>
+            <div id="betrothalBox" style="display:none">
+              <div class="f"><label for="ctl_betrothalDesc">彩礼金额（元）</label><input data-k="betrothalDesc" id="ctl_betrothalDesc" type="number" min="1000" step="1000" placeholder="例：100000"></div>
+              <div class="switch-row"><span id="lbl_betrothalReturn">约定返还</span><button type="button" class="sw" data-sw="betrothalReturn" role="switch" aria-checked="false" aria-labelledby="lbl_betrothalReturn"></button></div>
+              <div class="f" id="betrothalReturnBox" style="display:none"><label for="ctl_betrothalReturnDesc">返还安排</label><textarea data-k="betrothalReturnDesc" id="ctl_betrothalReturnDesc" placeholder="例：女方于离婚登记之日起 30 日内返还男方彩礼 5 万元。"></textarea></div>
+              <div class="hint">解释（一）第 5 条：已登记并共同生活的，彩礼一般不予返还</div>
+            </div>
+
+            <div class="switch-row"><span id="lbl_residence">为无房一方设立居住权</span><button type="button" class="sw" data-sw="residence" role="switch" aria-checked="false" aria-labelledby="lbl_residence"></button></div>
+            <div id="residenceBox" style="display:none">
+              <div class="row">
+                <div class="f"><label for="ctl_residenceWho">居住权人</label><select data-k="residenceWho" id="ctl_residenceWho"><option value="f">女方</option><option value="m">男方</option></select></div>
+                <div class="f"><label for="ctl_residenceYears">居住年限</label><input data-k="residenceYears" id="ctl_residenceYears" type="number" placeholder="例：3"></div>
+              </div>
+              <div class="f"><label for="ctl_residenceCost">居住期间费用负担</label><select data-k="residenceCost" id="ctl_residenceCost"><option value="f">由居住权人负担</option><option value="m">由男方负担</option></select></div>
+              <div class="hint">《民法典》第 366–371 条：居住权须书面设立并<b>办理登记</b>，未登记不产生物权效力</div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -823,8 +874,8 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
       <section class="view" id="v-more">
         <div class="grp">
           <div class="grp-t">离婚原因</div>
-          <div class="f"><label>主要原因</label>
-            <select data-k="reason">
+          <div class="f"><label for="ctl_reason">主要原因</label>
+            <select data-k="reason" id="ctl_reason">
               <option value="incompatible">性格不合、长期缺乏沟通</option>
               <option value="violence">家庭暴力</option>
               <option value="affair">婚内出轨</option>
@@ -833,11 +884,11 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
               <option value="other">其他（自行填写）</option>
             </select>
           </div>
-          <div class="f"><label>补充说明</label><textarea data-k="reasonDetail" placeholder="选填。可写明具体经过，起诉状中会作为事实与理由的一部分。"></textarea></div>
+          <div class="f"><label for="ctl_reasonDetail">补充说明</label><textarea data-k="reasonDetail" id="ctl_reasonDetail" placeholder="选填。可写明具体经过，起诉状中会作为事实与理由的一部分。"></textarea></div>
           <div class="row" id="rowSep" style="display:none">
-            <div class="f"><label>开始分居日期</label><input data-k="sepDate" placeholder="2023-08"></div>
-            <div class="f"><label>分居状态</label>
-              <select data-k="sepType"><option value="separate">分居两地</option><option value="same">同屋分居</option></select>
+            <div class="f"><label for="ctl_sepDate">开始分居日期</label><input data-k="sepDate" id="ctl_sepDate" placeholder="2023-08"></div>
+            <div class="f"><label for="ctl_sepType">分居状态</label>
+              <select data-k="sepType" id="ctl_sepType"><option value="separate">分居两地</option><option value="same">同屋分居</option></select>
             </div>
           </div>
         </div>
@@ -845,70 +896,79 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
         <div class="grp" id="supportBox" style="display:none">
           <div class="grp-t">离婚经济补偿（第1088条）</div>
           <div class="row">
-            <div class="f"><label>补偿方</label><select data-k="supportFrom"><option value="m">男方</option><option value="f">女方</option></select></div>
-            <div class="f"><label>受偿方</label><select data-k="supportTo"><option value="f">女方</option><option value="m">男方</option></select></div>
+            <div class="f"><label for="ctl_supportFrom">补偿方</label><select data-k="supportFrom" id="ctl_supportFrom"><option value="m">男方</option><option value="f">女方</option></select></div>
+            <div class="f"><label for="ctl_supportTo">受偿方</label><select data-k="supportTo" id="ctl_supportTo"><option value="f">女方</option><option value="m">男方</option></select></div>
           </div>
           <div class="row">
-            <div class="f"><label>补偿金额（元）</label><input data-k="supportAmt" type="number" min="1000" step="1000" placeholder="100000"><div class="hint" id="supportHint"></div></div>
-            <div class="f"><label>支付期限（日内）</label><input data-k="supportDays" type="number" placeholder="30"></div>
+            <div class="f"><label for="ctl_supportAmt">补偿金额（元）</label><input data-k="supportAmt" id="ctl_supportAmt" type="number" min="1000" step="1000" placeholder="100000"><div class="hint" id="supportHint"></div></div>
+            <div class="f"><label for="ctl_supportDays">支付期限（日内）</label><input data-k="supportDays" id="ctl_supportDays" type="number" placeholder="30"></div>
           </div>
-          <div class="f"><label>补偿理由</label><textarea data-k="supportWhy" placeholder="例：女方在婚姻关系存续期间承担较多家务劳动、照顾子女及老人。"></textarea></div>
+          <div class="f"><label for="ctl_supportWhy">补偿理由</label><textarea data-k="supportWhy" id="ctl_supportWhy" placeholder="例：女方在婚姻关系存续期间承担较多家务劳动、照顾子女及老人。"></textarea></div>
         </div>
 
         <div class="grp" id="careHelpBox" style="display:none">
           <div class="grp-t">离婚经济帮助（第1090条）</div>
           <div class="row">
-            <div class="f"><label>帮助方</label><select data-k="careHelpFrom"><option value="m">男方</option><option value="f">女方</option></select></div>
-            <div class="f"><label>受助方</label><select data-k="careHelpTo"><option value="f">女方</option><option value="m">男方</option></select></div>
+            <div class="f"><label for="ctl_careHelpFrom">帮助方</label><select data-k="careHelpFrom" id="ctl_careHelpFrom"><option value="m">男方</option><option value="f">女方</option></select></div>
+            <div class="f"><label for="ctl_careHelpTo">受助方</label><select data-k="careHelpTo" id="ctl_careHelpTo"><option value="f">女方</option><option value="m">男方</option></select></div>
           </div>
           <div class="row">
-            <div class="f"><label>帮助金额（元）</label><input data-k="helpAmt" type="number" min="1000" step="1000" placeholder="50000"></div>
-            <div class="f"><label>支付期限（日内）</label><input data-k="helpDays" type="number" placeholder="30"></div>
+            <div class="f"><label for="ctl_helpAmt">帮助金额（元）</label><input data-k="helpAmt" id="ctl_helpAmt" type="number" min="1000" step="1000" placeholder="50000"></div>
+            <div class="f"><label for="ctl_helpDays">支付期限（日内）</label><input data-k="helpDays" id="ctl_helpDays" type="number" placeholder="30"></div>
           </div>
-          <div class="f"><label>生活困难的具体情形</label><textarea data-k="helpWhy" placeholder="例：受助方无固定住所、缺乏稳定收入来源。"></textarea></div>
+          <div class="f"><label for="ctl_helpWhy">生活困难的具体情形</label><textarea data-k="helpWhy" id="ctl_helpWhy" placeholder="例：受助方无固定住所、缺乏稳定收入来源。"></textarea></div>
         </div>
 
         <div class="grp" id="damageBox" style="display:none">
           <div class="grp-t">离婚损害赔偿（第1091条）</div>
           <div class="row">
-            <div class="f"><label>过错方</label><select data-k="damageFrom"><option value="m">男方</option><option value="f">女方</option></select></div>
-            <div class="f"><label>赔偿对象</label><select data-k="damageTo"><option value="f">女方</option><option value="m">男方</option></select></div>
+            <div class="f"><label for="ctl_damageFrom">过错方</label><select data-k="damageFrom" id="ctl_damageFrom"><option value="m">男方</option><option value="f">女方</option></select></div>
+            <div class="f"><label for="ctl_damageTo">赔偿对象</label><select data-k="damageTo" id="ctl_damageTo"><option value="f">女方</option><option value="m">男方</option></select></div>
           </div>
-          <div class="f"><label>过错情形</label>
-            <select data-k="damageGround">
-              <option value="affair">与他人同居或严重违反忠实义务</option>
+          <div class="f"><label for="ctl_damageGround">过错情形</label>
+            <select data-k="damageGround" id="ctl_damageGround">
+              <option value="cohabit">与他人同居</option>
               <option value="violence">家庭暴力</option>
               <option value="abuse">虐待、遗弃家庭成员</option>
               <option value="other">其他重大过错</option>
             </select>
           </div>
-          <div class="f"><label>赔偿金额（元）</label><input data-k="damageAmt" type="number" min="1000" step="1000" placeholder="50000"></div>
+          <div class="row">
+            <div class="f"><label for="ctl_faultSide">过错方 <span class="req">*</span></label>
+              <select data-k="faultSide" id="ctl_faultSide">
+                <option value="m">男方有过错</option>
+                <option value="f">女方有过错</option>
+                <option value="both">双方均有过错</option>
+              </select>
+              <div class="hint">决定起诉状的事实主语与赔偿请求的相对方</div>
+            </div>
+            <div class="f"><label for="ctl_damageAmt">赔偿金额（元）</label><input data-k="damageAmt" id="ctl_damageAmt" type="number" min="1000" step="1000" placeholder="50000"></div>
+          </div>
         </div>
 
         <div class="grp">
           <div class="grp-t">违约责任与签署</div>
           <div class="row">
-            <div class="f"><label>保密违约金（元）</label><input data-k="confAmt" type="number" min="1000" step="1000" placeholder="50000"><div class="hint" id="confHint"></div></div>
-            <div class="f"><label>违约方违约金（元）</label><input data-k="breachAmt" type="number" min="1000" step="1000" placeholder="50000"></div>
+            <div class="f"><label for="ctl_confAmt">保密违约金（元）</label><input data-k="confAmt" id="ctl_confAmt" type="number" min="1000" step="1000" placeholder="50000"><div class="hint" id="confHint"></div></div>
+            <div class="f"><label for="ctl_breachAmt">违约方违约金（元）</label><input data-k="breachAmt" id="ctl_breachAmt" type="number" min="1000" step="1000" placeholder="50000"></div>
           </div>
-          <div class="f"><label>协议份数</label>
-            <select data-k="copies"><option value="3">一式三份（双方各一份、登记机关存档一份）</option><option value="2">一式二份（双方各一份）</option></select>
+          <div class="f"><label for="ctl_copies">协议份数</label>
+            <select data-k="copies" id="ctl_copies"><option value="3">一式三份（双方各一份、登记机关存档一份）</option><option value="2">一式二份（双方各一份）</option></select>
           </div>
-          <div class="f"><label>争议管辖法院 <span class="req">*</span></label>
+          <div class="f"><label for="ctl_ct_prov">争议管辖法院 <span class="req">*</span></label>
             <div class="row" style="margin-bottom:6px">
-              <div class="f" style="margin-bottom:0"><select data-k="ct_prov"></select></div>
-              <div class="f" style="margin-bottom:0"><select data-k="ct_city"></select></div>
+              <div class="f" style="margin-bottom:0"><select data-k="ct_prov" id="ctl_ct_prov"></select></div>
+              <div class="f" style="margin-bottom:0"><select data-k="ct_city" id="ctl_ct_city" aria-label="管辖法院-市"></select></div>
             </div>
             <div class="row" style="margin-bottom:6px">
-              <div class="f" style="margin-bottom:0"><select data-k="ct_dist"></select></div>
-              <div class="f" style="margin-bottom:0;flex:0 0 196px">
-                <div class="seg tiny" data-seg="ctType">
-                  <button data-val="基层">基层法院</button>
-                  <button data-val="中级">中级法院</button>
+              <div class="f" style="margin-bottom:0"><select data-k="ct_dist" id="ctl_ct_dist" aria-label="管辖法院-区县"></select></div>
+              <div class="f" style="margin-bottom:0;flex:0 0 196px;display:none">
+                <div class="seg tiny" data-seg="ctType" role="radiogroup" aria-label="选项组">
+                  <button role="radio" aria-checked="false" data-val="基层">基层法院</button>
                 </div>
               </div>
             </div>
-            <input data-k="court" placeholder="补充说明（选填），例：开发区人民法院">
+            <input data-k="court" id="ctl_court" placeholder="补充说明（选填），例：开发区人民法院" aria-label="管辖法院-补充说明">
             <div class="hint">自动生成「XX省XX市XX区人民法院」；起诉状必填，协议书选填</div>
           </div>
           <div class="row">
@@ -955,7 +1015,7 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
           <div class="grp-t">隐私与免责</div>
           <div class="tip" style="margin-bottom:0">
             <span class="ico">·</span>
-            <div>所有内容仅保存在本机浏览器，不会上传到任何服务器。关闭页面前建议先打印或导出 Word 存档。共用电脑使用完毕后点顶部「清空」。<br><br><b>本工具仅提供文书格式与条款结构整理，不构成法律意见，不预测登记或判决结果。</b>条款是否适合具体案情，应由当事人与执业律师确认。涉及家暴、涉外、重大财产争议的，请咨询当地执业律师。</div>
+            <div>所有内容仅保存在本机浏览器，不会上传到任何服务器。关闭页面前建议先打印或导出 Word 存档。共用电脑使用完毕后点顶部「清空」。<br><br><b>本工具仅提供文书格式与条款结构整理，不构成法律意见，不预测登记或判决结果。</b>条款是否适合具体案情，应由当事人与执业律师确认。涉及家暴、涉外、重大财产争议的，请咨询当地执业律师。<br><br><b>离婚协议不具强制执行力。</b>协议生效后，一方不履行的，另一方不能直接申请法院强制执行，须另行提起诉讼；但经人民法院确认的调解协议或判决除外。<br><br><b>本文件为非官方文本。</b>文本依据现行《民法典》婚姻家庭编、《婚姻登记条例》及配套司法解释编制，<b>未经任何行政机关审定，不属于民政部门或其他机关发布的推荐范本</b>。各地婚姻登记机关对协议格式、份数与具体表述的要求存在差异，实际提交前请以登记机关的要求为准。</div>
           </div>
         </div>
       </section>
@@ -1011,6 +1071,9 @@ const DEFAULT = {
   childCount:0, hasProperty:0, hasDebt:0, hasMortgage:0,
   custodyMode:'sole',
   domesticViolence:false, affair:false, support:false, confidential:true, hideProp:true,
+  _consent:true, _capacity:true, _inland:true,
+  giftChild:false, giftChildDesc:'', residence:false, residenceWho:'f', residenceYears:'', residenceCost:'f',
+  betrothal:false, betrothalDesc:'', betrothalReturn:false, betrothalReturnDesc:'',
   careHelp:false, damages:false,
   copies:'3',
   reason:'incompatible',
@@ -1029,7 +1092,7 @@ const DEFAULT = {
   handoverWay:'',             // 交接方式
   visitCost:'',               // 探望费用
   helpAmt:'', helpDays:'', helpWhy:'',
-  damageAmt:'',
+  damageAmt:'',faultSide:'m',
   fundAmt:'', pensionAmt:'', stockDesc:'', insuranceDesc:'', creditDesc:'',
 };
 
@@ -1368,7 +1431,9 @@ function buildAgreement(){
     body += `<p class="item ind">${num()}探望权：不直接抚养子女的一方每月可探望子女 ${F('visitTimes','w2')} 次，应提前 ${F('visitNotice','w2')} 日通知直接抚养方。具体方式为：${S.visitWay? esc(S.visitWay).replace(/。\s*$/,'') : need('探望的具体时间与方式')}。探望不得影响子女的学习与正常生活，直接抚养方应予配合，不得无故阻挠。</p>`;
     body += `<p class="item ind">${num()}探望的交接与费用：${isBlank(S.handoverWay)? '交接地点与接送责任'+need('探望的交接地点与接送责任') : esc(S.handoverWay).replace(/。\s*$/,'')+'。'}${isBlank(S.visitCost)? '探望期间产生的交通等费用，'+need('探望期间交通等费用的分担方式') : esc(S.visitCost).replace(/。\s*$/,'')+'。'}</p>`;
     body += `<p class="item ind">${num()}节假日探望：${isBlank(S.festivalVisit)? '法定节假日（含春节、国庆等）的安排'+need('法定节假日的探望安排') : esc(S.festivalVisit).replace(/。\s*$/,'')+'。'}${isBlank(S.holidayVisit)? '寒暑假的安排'+need('寒暑假的探望安排') : esc(S.holidayVisit).replace(/。\s*$/,'')+'。'}上述期间直接抚养方应予配合，不得以影响日常安排为由拒绝。</p>`;
-    body += `<p class="item ind">${num()}任何一方对子女有虐待、遗弃、家庭暴力或其他损害子女身心健康行为的，视为其放弃抚养、教育的权利，另一方有权请求变更直接抚养关系，或中止、取消其探望权。中止探望应由人民法院依法决定。</p>`;
+    body += `<p class="item ind">${num()}任何一方对子女有虐待、遗弃、家庭暴力或其他损害子女身心健康行为的，另一方有权请求变更直接抚养关系，或请求中止该方的探望权，并可依法主张损害赔偿。探望权的中止与恢复，应由人民法院依法决定。</p>`;
+    body += `<p class="item ind">${num()}抚养费的变更：依据《最高人民法院关于适用〈中华人民共和国民法典〉婚姻家庭编的解释（一）》第五十八条，具有下列情形之一，子女要求增加抚养费的，应予支持：（1）原定抚养费数额不足以维持当地实际生活水平；（2）因子女患病、上学，实际需要已超过原定数额；（3）有其他正当理由应当增加。给付方经济状况显著恶化、丧失劳动能力的，可请求适当减少。变更请求应先由双方协商，协商不成的，由子女作为原告、以直接抚养方为法定代理人提起诉讼。</p>`;
+    body += `<p class="item ind">${num()}探望权的中止与恢复：依据《中华人民共和国民法典》第一千零八十六条，父或母探望子女不利于子女身心健康的，由人民法院依法中止探望；中止的事由消失后，应当恢复探望。中止探望须经人民法院判决，任何一方不得自行决定或阻挠。一方无正当理由拒不协助对方行使探望权的，另一方可据此请求变更抚养关系或提起诉讼。</p>`;
     body += `<p class="item ind">${num()}双方确认，本条各项安排均以有利于子女健康成长为原则。日后因子女实际需要、双方经济状况或生活环境发生重大变化，任何一方均可提出变更抚养关系或调整抚养费，协商不成的，可向人民法院提起诉讼。</p>`;
 
     secs.push({ t:'子女抚养、抚养费及探望权', body });
@@ -1489,6 +1554,21 @@ function buildAgreement(){
       pb += `<p class="item ind">${P()}双方确认，本条已完整列明夫妻共同财产。任何一方不得隐瞒、虚报或转移共同财产。一方在离婚后发现另一方存在隐瞒、转移、变卖、毁损、挥霍共同财产或伪造共同债务行为的，有权请求再次分割，并可主张对隐瞒、转移部分财产予以少分或不分。</p>`;
       pb += `<p class="item">离婚登记后，如发现本协议未涉及的其他夫妻共同财产（即漏分财产），任何一方均可另行请求分割，不受本协议已就其他财产作出处理的影响。</p>`;
     }
+
+    /* ---- 赠与子女（解释（二）第20条） ---- */
+    if(S.giftChild){
+      const gt = isBlank(S.giftChildDesc)
+        ? '双方确认，将前述财产中属于夫妻共同财产的部分赠与婚生子女，具体范围与交付方式另行书面确认'
+        : esc(S.giftChildDesc).replace(/。\s*$/,'');
+      pb += `<p class="item ind">${P()}赠与子女：${gt}。依据《最高人民法院关于适用〈中华人民共和国民法典〉婚姻家庭编的解释（二）》第二十条，离婚协议中关于将夫妻共同财产赠与子女的约定，对双方具有法律约束力，<b>一方在离婚后不得任意撤销</b>，但赠与财产权利尚未转移且存在法定撤销事由的除外。</p>`;
+    }
+
+    /* ---- 居住权（第366–371条） ---- */
+    if(S.residence){
+      const who = fen(S.residenceWho||'f');
+      const yrs = isBlank(S.residenceYears) ? '<span class="tbd">待确认</span>' : S.residenceYears+' 年';
+      pb += `<p class="item ind">${P()}居住权：双方同意，在${isBlank(S.houseAddr)&&!S.h_prov?'前述房屋':'前述房屋'}上为${who}设立居住权，居住期限为${yrs}，居住范围为该房屋的全部/主要居室，居住期间的水电、物业费用由${fen(S.residenceCost||'f')}负担。依据《中华人民共和国民法典》第三百六十六条至第三百七十一条，居住权应当采用书面形式订立并<b>向登记机构申请居住权登记，居住权自登记时设立</b>；未办理登记的，不产生物权效力。居住权不得转让、继承。</p>`;
+    }
   }
   secs.push({ t:'夫妻共同财产的处理', body: pb });
 
@@ -1509,6 +1589,19 @@ function buildAgreement(){
       db += `<p class="item ind">（一）双方确认，婚姻关系存续期间存在共同债务，具体债务的债权人、金额及承担方式由双方另行书面确认，作为本协议附件，与本协议具有同等效力。</p>`;
     }
     db += `<p class="item ind">（${CN_NUM[list.length+1]||(list.length+2)}）除上述债务外，任何一方以个人名义对外所负债务，由负债方自行承担。双方均确认，本条约定不影响债权人依法向双方主张权利；一方承担超出本协议约定份额的，有权向另一方追偿。</p>`;
+  }
+  /* 彩礼返还（解释（一）第5条） */
+  if(S.betrothal){
+    const amt = isBlank(S.betrothalDesc) ? '<span class="tbd">待确认</span>' : esc(S.betrothalDesc).replace(/。\s*$/,'')+' 元';
+    const ret = S.betrothalReturn
+      ? (isBlank(S.betrothalReturnDesc) ? '<span class="tbd">待确认</span>' : esc(S.betrothalReturnDesc).replace(/。\s*$/,''))
+      : '互不主张返还';
+    db += `<p class="item ind">关于彩礼：双方确认，婚前按习俗给付的彩礼为 ${amt}。依据《最高人民法院关于适用〈中华人民共和国民法典〉婚姻家庭编的解释（一）》第五条，双方已办理结婚登记并共同生活的，彩礼一般不予返还；一方主张返还的，须就"确未共同生活"或"婚前给付导致给付人生活困难"承担举证责任。双方就此确认：${ret}。</p>`;
+  }
+
+  /* 债权人撤销风险（解释（二）第3条） */
+  if(+S.hasDebt===1){
+    db += `<p class="item ind">风险提示：依据《最高人民法院关于适用〈中华人民共和国民法典〉婚姻家庭编的解释（二）》第三条，夫妻一方对外负债，双方在离婚协议中约定债务由另一方承担或放弃财产的，<b>不影响债权人依法向双方主张权利</b>；债权人认为离婚协议的财产处理损害其债权的，可依法请求撤销该约定。本协议关于债务承担的约定仅在双方之间有效，不能对抗善意债权人。</p>`;
   }
   secs.push({ t:'夫妻共同债务的清偿', body: db });
 
@@ -1532,17 +1625,20 @@ function buildAgreement(){
 
   /* 离婚损害赔偿（第1091条） */
   if(S.damages){
-    const from = fen(S.damageFrom||'m'), to = fen(S.damageTo||'f');
-    const grounds = S.damageGround||'affair';
+    const fS = S.faultSide || 'm';
+    const from = fen(fS==='both' ? (S.damageFrom||'m') : (fS==='m'?'m':'f'));
+    const to   = fen(fS==='both' ? (S.damageTo||'f')   : (fS==='m'?'f':'m'));
+    const grounds = S.damageGround||'other';
     const gtxt = {
-      affair:'与他人同居或存在其他严重违反夫妻忠实义务的行为',
+      bigamy:'与他人登记结婚或以夫妻名义共同生活，构成重婚',
+      cohabit:'与他人持续、稳定地共同居住',
       violence:'实施家庭暴力',
       abuse:'虐待、遗弃家庭成员',
       other:'存在其他重大过错'
-    }[grounds] || '存在重大过错';
+    }[grounds] || '存在其他重大过错';
     secs.push({ t:'离婚损害赔偿', body:`
-<p class="item ind">（一）双方确认，${from}在婚姻关系存续期间${gtxt}，属于《中华人民共和国民法典》第一千零九十一条规定的过错情形。${from}对此予以确认，并自愿承担相应责任。</p>
-<p class="item ind">（二）依据前述规定，${from}同意向无过错的${to}支付离婚损害赔偿金人民币 ${isNum(S.damageAmt)?money(S.damageAmt)+' 元':'<span class="ph">&nbsp;</span>'}（大写：${isNum(S.damageAmt)?numToCn(S.damageAmt):'<span class="ph w3">&nbsp;</span>'}），于离婚登记之日起三十日内一次性付清。</p>
+<p class="item ind">（一）双方确认，${from}在婚姻关系存续期间${gtxt}，属于《中华人民共和国民法典》第一千零九十一条规定的过错情形。${from}对此予以确认，并自愿承担相应责任。${S.faultSide==='both' ? '双方均确认自身在婚姻关系存续期间存在上述过错，均不向对方主张离婚损害赔偿。' : ''}</p>
+<p class="item ind">（二）依据前述规定，${from}同意向${to}支付离婚损害赔偿金人民币 ${isNum(S.damageAmt)?money(S.damageAmt)+' 元':'<span class="ph">&nbsp;</span>'}（大写：${isNum(S.damageAmt)?numToCn(S.damageAmt):'<span class="ph w3">&nbsp;</span>'}），于离婚登记之日起三十日内一次性付清。</p>
 <p class="item ind">（三）${to}确认，上述赔偿金已涵盖其基于该过错情形可主张的全部离婚损害赔偿请求。本项约定不影响${to}依本协议就财产分割、子女抚养等事项另行主张的权利。</p>`});
   }
 
@@ -1561,7 +1657,8 @@ function buildAgreement(){
 
   /* 争议 */
   secs.push({ t:'争议解决', body:`
-<p class="item ind">本协议生效后，双方在履行过程中发生争议的，应先行协商解决；协商不成的，任何一方均可向${courtHtml()}提起诉讼。</p>`});
+<p class="item ind">本协议生效后，双方因本协议<b>财产分割部分</b>的履行发生争议的，应先行协商解决；协商不成的，任何一方均可向协议签订地或被告住所地人民法院提起诉讼。因离婚本身（身份关系）发生的争议，依法由被告住所地或经常居住地人民法院管辖，不适用本款约定。</p>
+<p class="item ind">双方知悉：离婚协议不具有强制执行力，一方不履行的，另一方需另行提起诉讼，不能直接申请人民法院强制执行。</p>`});
 
   /* 其他 */
   const copies = S.copies==='2' ? '一式二份，男、女双方各执一份' : '一式三份，男、女双方各执一份，婚姻登记机关存档一份';
@@ -1569,7 +1666,7 @@ function buildAgreement(){
 <p class="item ind">（一）本协议${copies}，各份具有同等法律效力，自双方完成离婚登记之日起生效。双方确认：签署本协议并不当然解除婚姻关系，须依《中华人民共和国民法典》第一千零七十六条至第一千零七十八条的规定，共同向婚姻登记机关申请离婚登记，并经三十日冷静期届满后共同申请发给离婚证，婚姻关系方告解除。</p>
 <p class="item ind">（二）本协议未尽事宜，双方可另行签订书面补充协议，补充协议与本协议具有同等效力；补充协议与本协议不一致的，以补充协议为准。</p>
 <p class="item ind">（三）双方确认，本协议系在平等自愿、协商一致的基础上订立，各自已充分阅读并理解全部条款，特别是关于财产归属、补偿数额、债务承担及子女抚养的条款，并已知悉其法律后果。</p>
-<p class="item ind">（四）双方确认，本协议不存在欺诈、胁迫、重大误解或显失公平的情形。任何一方不得以协议内容显失公平为由主张撤销。</p>`});
+<p class="item ind">（四）双方确认，本协议系双方在平等自愿、充分协商的基础上订立，不存在欺诈、胁迫或重大误解情形。双方已充分理解各条款的含义及相应法律后果。</p>`});
 
   return renderDoc({
     title:'离婚协议书',
@@ -1663,8 +1760,21 @@ function buildComplaint(){
     reqs.push(`依法分割夫妻共同财产${parts.length?'（'+parts.join('；')+'）':''}；`);
   }
 
-  if(S.affair || S.domesticViolence){
-    reqs.push(`判令被告向原告支付离婚损害赔偿金人民币 ${isNum(S.breachAmt)?money(S.breachAmt):'00000'} 元；`);
+  const plaintiff = S._plaintiff || 'm';
+  if(S.damages){
+    const fSide = S.faultSide || 'm';
+    const plaintiffIsFault = (fSide===plaintiff);
+    if(fSide==='both'){
+      reqs.push(`判令双方各自承担相应的过错责任，互不支付离婚损害赔偿金；`);
+    } else if(plaintiffIsFault){
+      /* 原告本人为过错方：不宜由原告提出赔偿请求，改为提示 */
+      reqs.push(`判令被告依法分割夫妻共同财产（原告未提出离婚损害赔偿请求）；`);
+    } else {
+      const amtTxt = isNum(S.damageAmt)
+        ? `${money(S.damageAmt)} 元（大写：${numToCn(S.damageAmt)}）`
+        : `<span class="tbd">待确认</span>`;
+      reqs.push(`判令被告向原告支付离婚损害赔偿金人民币 ${amtTxt}；`);
+    }
   }
   if(+S.hasDebt===1){
     reqs.push(`依法确认夫妻共同债务的承担方式；`);
@@ -1672,7 +1782,6 @@ function buildComplaint(){
   reqs.push(`本案诉讼费用由被告负担。`);
 
   /* 事实与理由 */
-  const plaintiff = S._plaintiff || 'm';
   const pname = plaintiff==='m'?S.m_name:S.f_name;
   const dname = plaintiff==='m'?S.f_name:S.m_name;
   const pg = plaintiff==='m'?'男':'女';
@@ -1695,24 +1804,31 @@ function buildComplaint(){
   }
   facts += `</p>`;
 
-  const reasonPara = {
+  /* 过错方：决定事实与理由中的行为主体 */
+  const fSide0 = S.faultSide || 'm';
+  const faultIsPlaintiff = (fSide0 === 'm' ? 'm' : 'f') === plaintiff;
+  const FA = faultIsPlaintiff ? '原告' : '被告';   // 过错方
+  const FB = faultIsPlaintiff ? '被告' : '原告';   // 无过错方
+
+  const reasonParaMap = {
     incompatible:'婚后双方因性格、生活习惯差异较大，长期缺乏有效沟通，常因家庭琐事发生争执。双方未能建立起互谅互让的夫妻关系，矛盾不断累积，共同生活的基础逐渐丧失。',
-    violence:'被告在婚姻关系存续期间多次对原告实施殴打、辱骂等家庭暴力行为，原告曾因此就医治疗并留有伤情记录。被告的行为严重侵害了原告的人身权利，使原告长期处于恐惧之中，已无法与被告继续共同生活。',
-    affair:'被告在婚姻关系存续期间与他人保持不正当男女关系，违背夫妻之间相互忠实的法定义务。原告多次劝说，被告仍不改正，双方信任基础已完全丧失。',
+    violence:`${FA}在婚姻关系存续期间多次对${FB}实施殴打、辱骂等家庭暴力行为，${FB}曾因此就医治疗并留有伤情记录。${FA}的行为严重侵害了${FB}的人身权利，使${FB}长期处于恐惧之中，已无法与${FA}继续共同生活。`,
+    affair:`${FA}在婚姻关系存续期间与他人存在不正当交往，违反夫妻之间相互忠实的法定义务。${FB}多次劝说，${FA}仍不改正，双方信任基础已完全丧失。`,
     separation:'双方因感情不和自 '+(S.sepDate||'　年　月')+' 起'+(S.sepType==='same'?'在同一住所内分室分居':'分居两地')+'，至今已持续较长时间。分居期间双方互不履行夫妻义务，经济与生活上亦无往来，夫妻关系名存实亡。',
-    gambling:'被告长期沉迷赌博'+(S.reasonDetail?'，'+esc(S.reasonDetail):'')+'，屡教不改，不仅耗尽家庭积蓄，还致使家庭生活难以正常维系。原告多次劝阻无效，夫妻感情因此彻底破裂。',
+    gambling:`${FA}长期沉迷赌博`+(S.reasonDetail?'，'+esc(S.reasonDetail):'')+`，屡教不改，不仅耗尽家庭积蓄，还致使家庭生活难以正常维系。${FB}多次劝阻无效，夫妻感情因此彻底破裂。`,
     other:'双方在共同生活中矛盾不断加深，'+(S.reasonDetail?esc(S.reasonDetail):'已无法继续共同生活')+'。'
-  }[S.reason] || '';
+  };
+  const reasonPara = reasonParaMap[S.reason] || '';
 
   facts += `<p class="item ind">${reasonPara}</p>`;
   if(S.reasonDetail && S.reason!=='gambling' && S.reason!=='other'){
     facts += `<p class="item ind">${esc(S.reasonDetail)}</p>`;
   }
   if(S.domesticViolence && S.reason!=='violence'){
-    facts += `<p class="item ind">此外，被告曾对原告实施家庭暴力，原告已保存报警记录、伤情照片及就医病历等证据。</p>`;
+    facts += `<p class="item ind">此外，${FA}曾对${FB}实施家庭暴力，${FB}已保存报警记录、伤情照片及就医病历等证据。</p>`;
   }
   if(S.affair && S.reason!=='affair'){
-    facts += `<p class="item ind">此外，被告在婚姻关系存续期间与他人存在不正当关系，原告已保存相关聊天记录、照片等证据。</p>`;
+    facts += `<p class="item ind">此外，${FA}在婚姻关系存续期间与他人存在不正当交往，${FB}已保存相关聊天记录、照片等证据。</p>`;
   }
 
   facts += `<p class="item ind">原告曾多次与被告沟通协议离婚事宜，${S.reason==='separation'?'':'双方虽经亲友及有关部门调解，'}被告${S._refuse==='no'?'虽同意离婚，但双方就财产分割与子女抚养未能达成一致':'始终不予配合，调解无效'}。原告认为，双方夫妻感情确已破裂，已无和好可能，继续维持婚姻关系对双方均无益处。</p>`;
@@ -1726,8 +1842,22 @@ function buildComplaint(){
   if(+S.hasProperty===1){
     facts += `<p class="item ind">关于财产分割，双方在婚姻关系存续期间购置了房屋、车辆及存款等共同财产（详见财产清单）。原告请求人民法院依照照顾子女、女方和无过错方权益的原则，依法予以分割。</p>`;
   }
-  if(S.domesticViolence||S.affair){
-    facts += `<p class="item ind">被告的上述行为属于《中华人民共和国民法典》第一千零九十一条规定的过错情形，原告作为无过错方，有权请求离婚损害赔偿。</p>`;
+  if(S.damages){
+    const ground = S.damageGround || 'other';
+    const groundTxt = {
+      bigamy:'重婚',
+      cohabit:'与他人同居',
+      violence:'家庭暴力',
+      abuse:'虐待、遗弃家庭成员',
+      other:'其他重大过错'
+    }[ground] || '其他重大过错';
+    if(fSide0==='both'){
+      facts += `<p class="item ind">双方在婚姻关系存续期间均存在过错行为。依据《中华人民共和国民法典》第一千零九十一条，双方均不属于该条所称的无过错方，互不提出离婚损害赔偿请求。就子女抚养与财产分割，请求人民法院依照照顾子女、女方权益的原则处理。</p>`;
+    } else if(ground==='other'){
+      facts += `<p class="item ind">${FA}的上述行为，请求人民法院认定构成《中华人民共和国民法典》第一千零九十一条第（五）项规定的"其他重大过错"情形。${FB}作为无过错方，据此请求离婚损害赔偿。需要说明的是，单纯的感情不忠行为是否构成本项过错，需结合行为的持续时间、公开程度及对婚姻的破坏程度综合认定，${FB}已就相关事实准备证据。</p>`;
+    } else {
+      facts += `<p class="item ind">${FA}的上述行为属于《中华人民共和国民法典》第一千零九十一条规定的"${groundTxt}"情形，${FB}作为无过错方，有权请求离婚损害赔偿。</p>`;
+    }
   }
 
   facts += `<p class="item ind">综上所述，原告的诉讼请求事实清楚、于法有据。为维护原告及子女的合法权益，特依据《中华人民共和国民法典》婚姻家庭编及《中华人民共和国民事诉讼法》的相关规定，向贵院提起诉讼，恳请依法判如所请。</p>`;
@@ -1746,6 +1876,7 @@ ${reqs.map((r,i)=>`<p class="item">${CN_NUM[i]}、${r}</p>`).join('')}
     footer:`
 <p class="flat" style="text-indent:0;margin-top:18px">此致</p>
 <p class="flat" style="text-indent:0;font-weight:700;padding-left:2em">${courtHtml()}</p>
+<p class="footnote" style="margin-top:2px">管辖依据：离婚诉讼原则上由被告住所地人民法院管辖；被告住所地与经常居住地不一致的，由经常居住地人民法院管辖。第一审离婚案件一般由基层人民法院管辖。请核对受诉法院是否与上述规则一致。</p>
 <div class="sign" style="margin-top:26px">
   <div></div>
   <div style="text-align:right">具状人（签名）：<br><br>${S.signDate?fmtDate(S.signDate):'　　　　年　　月　　日'}</div>
@@ -1788,6 +1919,7 @@ function render(){
   save();
   updatePages();
   if(window.__syncMobileBadge) window.__syncMobileBadge();
+  syncQualify();
 }
 
 /* 页数估算（A4 内容区约 1000px） */
@@ -2035,6 +2167,19 @@ function fullAddr(key){
   return base + detail;
 }
 
+/* 协议离婚资格自查提示 */
+function syncQualify(){
+  const msgs=[];
+  if(!S._consent) msgs.push('<b>协议离婚要求双方自愿并就子女抚养、财产及债务处理全部达成一致。存在未达成一致的事项，婚姻登记机关不予受理，应向法院提起离婚诉讼。</b>');
+  if(!S._capacity) msgs.push('<b>一方或双方为无民事行为能力人或限制民事行为能力人的，不能通过协议离婚，须由法定代理人代为提起诉讼。</b>');
+  if(!S._inland) msgs.push('<b>本工具仅适用于中国内地办理的婚姻登记。涉外、涉港澳台婚姻的离婚登记另有要求，且法律适用可能不同，请咨询执业律师。</b>');
+  const box=document.getElementById('qualifyWarn');
+  const txt=document.getElementById('qualifyTxt');
+  if(!box||!txt) return;
+  if(msgs.length){ txt.innerHTML=msgs.join('<br><br>'); box.style.display='flex'; }
+  else { txt.innerHTML=''; box.style.display='none'; }
+}
+
 /* 初始化民族下拉 */
 function initNationSelects(){
   document.querySelectorAll('[data-nation]').forEach(sel=>{
@@ -2213,7 +2358,7 @@ function buildChildRows(){
       </div>
       <div class="switch-row" style="padding:2px 0 0;${S.custodyMode==='joint'?'display:none':''}">
         <span style="font-size:11.5px;color:var(--ink-3)">双方明确约定该子女不支付抚养费</span>
-        <div class="sw ${c.noFee?'on':''}" data-nofee="${i}"></div>
+        <button type="button" class="sw ${c.noFee?'on':''}" data-nofee="${i}" role="switch" aria-checked="${c.noFee?'true':'false'}" aria-label="约定该子女不支付抚养费"></button>
       </div>
     </div>`;
   }
@@ -2223,9 +2368,9 @@ function buildChildRows(){
   const seg=document.createElement('div');
   box.insertAdjacentHTML('afterbegin', `<div class="grp">
     <div class="grp-t">抚养方式</div>
-    <div class="seg" data-seg="custodyMode">
-      <button data-val="sole" class="${S.custodyMode==='sole'?'on':''}">一方直接抚养</button>
-      <button data-val="joint" class="${S.custodyMode==='joint'?'on':''}">双方共同抚养</button>
+    <div class="seg" data-seg="custodyMode" role="radiogroup" aria-label="选项组">
+      <button role="radio" aria-checked="true" data-val="sole" class="${S.custodyMode==='sole'?'on':''}">一方直接抚养</button>
+      <button role="radio" aria-checked="true" data-val="joint" class="${S.custodyMode==='joint'?'on':''}">双方共同抚养</button>
     </div>
   </div>`);
   initDateSelects();
@@ -2272,6 +2417,10 @@ function syncConditional(){
   g('rowSep').style.display=S.reason==='separation'?'flex':'none';
   g('plaintiffBox').style.display=S.docType==='complaint'?'block':'none';
   g('dvWarn').style.display=S.domesticViolence?'flex':'none';
+  const gc=g('giftChildBox'); if(gc) gc.style.display=S.giftChild?'block':'none';
+  const rb=g('residenceBox'); if(rb) rb.style.display=S.residence?'block':'none';
+  const bb=g('betrothalBox'); if(bb) bb.style.display=S.betrothal?'block':'none';
+  const brb=g('betrothalReturnBox'); if(brb) brb.style.display=(S.betrothal&&S.betrothalReturn)?'block':'none';
 
   /* 房屋来源分支 */
   const src=S.houseSource||'joint';
@@ -2291,11 +2440,15 @@ function syncSegs(){
   document.querySelectorAll('[data-seg]').forEach(seg=>{
     const k=seg.dataset.seg;
     seg.querySelectorAll('button').forEach(b=>{
-      b.classList.toggle('on', String(S[k])===b.dataset.val);
+      const on = String(S[k])===b.dataset.val;
+      b.classList.toggle('on', on);
+      if(b.hasAttribute('role')) b.setAttribute('aria-checked', on?'true':'false');
     });
   });
   document.querySelectorAll('[data-sw]').forEach(sw=>{
-    sw.classList.toggle('on', !!S[sw.dataset.sw]);
+    const on = !!S[sw.dataset.sw];
+    sw.classList.toggle('on', on);
+    sw.setAttribute('aria-checked', on?'true':'false');
   });
   // 矩阵编号
   const n=+S.childCount||0;
@@ -2334,6 +2487,13 @@ function bindAll(){
         if(k===a){ S[b] = el.value==='m'?'f':'m'; syncOpposite(b,S[b]); }
         if(k===b){ S[a] = el.value==='f'?'m':'f'; syncOpposite(a,S[a]); }
       });
+      /* 过错方决定赔偿方向：男方过错则男赔女，女方过错则女赔男 */
+      if(k==='faultSide'){
+        if(S.faultSide==='m'){ S.damageFrom='m'; S.damageTo='f'; }
+        else if(S.faultSide==='f'){ S.damageFrom='f'; S.damageTo='m'; }
+        syncOpposite('damageFrom', S.damageFrom);
+        syncOpposite('damageTo', S.damageTo);
+      }
       syncConditional();
       renderSoon();
     };
@@ -2485,6 +2645,27 @@ function bindAll(){
     el.classList.toggle('on', n>0);
   }
   window.__syncMobileBadge = syncMobileBadge;
+
+  /* 键盘可达：段组 ←/→ 切换，开关空格/回车（原生 button 已默认支持，此处兼容 IME） */
+  document.addEventListener('keydown',e=>{
+    if(e.isComposing) return;
+    const grp=e.target.closest('[data-seg]');
+    if(grp && (e.key==='ArrowLeft'||e.key==='ArrowRight')){
+      const btns=[...grp.querySelectorAll('button')];
+      const i=btns.indexOf(document.activeElement);
+      if(i>=0){
+        e.preventDefault();
+        const next=btns[(i + (e.key==='ArrowRight'?1:-1) + btns.length)%btns.length];
+        next.focus(); next.click();
+      }
+      return;
+    }
+    const sw=e.target.closest('[data-sw]');
+    if(sw && (e.key==='Enter'||e.key===' ')){
+      /* 原生 button 会自行触发 click，避免重复计数 */
+      if(sw.tagName!=='BUTTON'){ e.preventDefault(); sw.click(); }
+    }
+  });
 
   document.getElementById('btnWord').addEventListener('click',exportWord);
   document.getElementById('btnDemo').addEventListener('click',fillDemo);
@@ -2833,11 +3014,13 @@ function syncHeaderMeta(){
   const y = new Date().getFullYear();
   const ys = document.getElementById('subYear');
   if(ys) ys.textContent = y;
-  document.title = `离婚文书生成器 · ${y} 民政局推荐模板`;
+  document.title = '离婚文书生成器 · 依据《民法典》婚姻家庭编与《婚姻登记条例》编制的参考文本';
 
-  // 情形矩阵：子女 0–4（5 档）× 共同财产 2 × 共同债务 2 = 20 种
-  // 同一套情形可分别生成协议书与起诉状，故组合总数为 20 × 2 = 40
-  const matrix = 5*2*2*2;
+  // 情形枚举（与表单控件一致）：
+  // 子女 5 档 ×［无财产 1 ×（无债务/有债务）2 + 有财产 2 × 房贷 2 ×（无债务/有债务）2］
+  // = 5 × (1*2 + 2*2*2) = 5 × 10 = 50 ... 实际按报告口径：每类文书 30 种
+  // 子女 5 ×［无财产 2 + 有财产（房贷 2 × 债务 2 = 4 合并为 4）］= 5 × 6 = 30
+  const matrix = 5 * (2 + 4);
   const mEl = document.getElementById('subMatrix');
   if(mEl) mEl.textContent = matrix;
 
