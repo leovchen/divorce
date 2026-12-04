@@ -1390,7 +1390,8 @@ function fenS(sel){ return sel==='m'?'男':'女'; }
 
 /* 文书中的民族：按传统写法用简称（汉、回、满），未填则留空 */
 function nationCell(key){
-  const v = S[key];
+  /* key 传入 'm' 或 'f'，实际字段为 m_nation / f_nation */
+  const v = S[key + '_nation'];
   if(!v) return `<span class="ph w1s">&nbsp;</span>`;
   return `<b style="font-weight:700">${esc(nationShort(v))}</b>`;
 }
@@ -1973,7 +1974,7 @@ function buildComplaint(){
     title:'民事起诉状',
     head:`
 <p class="party">原告：${pname?esc(pname):'<span class="ph w3">&nbsp;</span>'}，${pg}，${pbirth?fmtDate(pbirth):'<span class="ph w3">&nbsp;</span>'}出生，${nationFull(plaintiff==='m'?S.m_nation:S.f_nation)||'汉族'}，住${paddr?esc(paddr):'<span class="ph w4">&nbsp;</span>'}，公民身份号码：${pid?esc(pid):'<span class="ph w4">&nbsp;</span>'}，联系电话：${pphone?esc(pphone):'<span class="ph w3">&nbsp;</span>'}。</p>
-<p class="party">被告：${dname?esc(dname):'<span class="ph w3">&nbsp;</span>'}，${dg}，${dbirth?fmtDate(dbirth):'<span class="ph w3">&nbsp;</span>'}出生，汉族，住${daddr?esc(daddr):'<span class="ph w4">&nbsp;</span>'}，公民身份号码：${did?esc(did):'<span class="ph w4">&nbsp;</span>'}，联系电话：${dphone?esc(dphone):'<span class="ph w3">&nbsp;</span>'}。</p>
+<p class="party">被告：${dname?esc(dname):'<span class="ph w3">&nbsp;</span>'}，${dg}，${dbirth?fmtDate(dbirth):'<span class="ph w3">&nbsp;</span>'}出生，${nationFull(plaintiff==='m'?S.f_nation:S.m_nation)||'汉族'}，住${daddr?esc(daddr):'<span class="ph w4">&nbsp;</span>'}，公民身份号码：${did?esc(did):'<span class="ph w4">&nbsp;</span>'}，联系电话：${dphone?esc(dphone):'<span class="ph w3">&nbsp;</span>'}。</p>
 <p style="height:8px"></p>
 <p class="flat" style="text-indent:0;font-weight:700">诉讼请求</p>
 ${reqs.map((r,i)=>`<p class="item">${CN_NUM[i]}、${r}</p>`).join('')}
@@ -3074,7 +3075,17 @@ function buildDocxBody(){
       } else if(tag==='p'){
         if(el.classList.contains('footnote')) out.push({type:'footnote', text:el.textContent});
         else if(parseFloat(el.style.height||'0')>0) out.push({type:'blank'});
-        else out.push({type:'p', text:el.textContent, rich:richText(el), indent:!el.classList.contains('flat') && !el.classList.contains('party') && !el.classList.contains('item'), item:el.classList.contains('item')||el.classList.contains('sub2')});
+        else {
+          const cl=el.classList;
+          out.push({
+            type:'p', text:el.textContent, rich:richText(el),
+            indent: !cl.contains('flat') && !cl.contains('party') && !cl.contains('item') && !cl.contains('sub2'),
+            item: cl.contains('item'),
+            sub2: cl.contains('sub2'),
+            party: cl.contains('party'),
+            ind: cl.contains('ind')
+          });
+        }
       } else if(tag==='div' && el.classList.contains('sign')){
         const kids=[...el.children];
         const left=kids[0]?kids[0].innerText.trim():'';
@@ -3097,14 +3108,25 @@ function richText(el){
       if(n.nodeType===3){ out += n.nodeValue; }
       else if(n.nodeType===1){
         const tag=n.tagName.toLowerCase();
+        const cls=(n.className||'');
+        if(cls.indexOf('who')>=0){
+          /* 男方/女方标签：预览带下边框，导出为下划线 */
+          out += '<u>'+n.textContent+'</u>';
+          continue;
+        }
         if(tag==='br'){ out += '\n'; }
         else if(tag==='b'||tag==='strong'){
           const inner=n.textContent;
           if(inner.trim()) out += '<b>'+inner+'</b>'; else out += inner;
         }
         else if(tag==='span'){
-          /* 待确认占位：保留可见文字 */
-          out += n.textContent;
+          const cl=n.className||'';
+          if(cl.indexOf('ph')>=0){
+            /* 填空占位：导出为带下划线的空格，保持纸质观感 */
+            out += '<u>\u00a0\u00a0\u00a0\u00a0</u>';
+          } else {
+            out += n.textContent;
+          }
         }
         else { walk(n); }
       }
@@ -3118,26 +3140,32 @@ function richText(el){
 function richRuns(text,{size=24,bold=false,font='宋体'}={}){
   if(text==='') return '<w:r><w:t xml:space="preserve"> </w:t></w:r>';
   const parts=[];
-  const re=/<b>([\s\S]*?)<\/b>/g;
+  /* 同时识别 <b> 与 <u>，可嵌套 */
+  const re=/<(b|u)>([\s\S]*?)<\/\1>/g;
   let last=0, m;
   while((m=re.exec(text))!==null){
-    if(m.index>last) parts.push({t:text.slice(last,m.index), b:bold});
-    parts.push({t:m[1], b:true});
+    if(m.index>last) parts.push({t:text.slice(last,m.index), b:bold, u:false});
+    const tag=m[1];
+    let inner=m[2];
+    /* 嵌套：<u><b>x</b></u> 之类，简单处理内层 b */
+    const hasB=/<b>[\s\S]*?<\/b>/.test(inner);
+    inner=inner.replace(/<\/?b>/g,'');
+    parts.push({t:inner, b: hasB || (tag==='b') || bold, u: tag==='u'});
     last=re.lastIndex;
   }
-  if(last<text.length) parts.push({t:text.slice(last), b:bold});
+  if(last<text.length) parts.push({t:text.slice(last), b:bold, u:false});
 
-  return parts.map((p,i)=>
+  return parts.map(p=>
     p.t.split('\n').map((line,j)=>
-      `<w:r><w:rPr><w:rFonts w:ascii="${font}" w:eastAsia="${font}" w:hAnsi="${font}"/>${p.b?'<w:b/>':''}<w:sz w:val="${size}"/><w:szCs w:val="${size}"/></w:rPr><w:t xml:space="preserve">${xmlEsc(line)}</w:t></w:r>`+
+      `<w:r><w:rPr><w:rFonts w:ascii="${font}" w:eastAsia="${font}" w:hAnsi="${font}"/>${p.b?'<w:b/>':''}${p.u?'<w:u w:val="single"/>':''}<w:sz w:val="${size}"/><w:szCs w:val="${size}"/></w:rPr><w:t xml:space="preserve">${xmlEsc(line)}</w:t></w:r>`+
       (j<p.t.split('\n').length-1?'<w:r><w:br/></w:r>':'')
     ).join('')
   ).join('');
 }
 
-function para(text,{size=24,bold=false,center=false,indent=true,space=0,font='宋体'}={}){
+function para(text,{size=24,bold=false,center=false,indent=true,space=0,font='宋体',leftIndent=0,line=440}={}){
   /* 文本含 <b></b> 标记时按 run 拆分，保留加粗 */
-  const runs = /<b>[\s\S]*?<\/b>/.test(text)
+  const runs = /<(b|u)>[\s\S]*?<\/\1>/.test(text)
     ? richRuns(text,{size,bold,font})
     : (text==='' ? '<w:r><w:t xml:space="preserve"> </w:t></w:r>'
       : text.split('\n').map((line,i)=>
@@ -3145,8 +3173,8 @@ function para(text,{size=24,bold=false,center=false,indent=true,space=0,font='�
           (i<text.split('\n').length-1?'<w:r><w:br/></w:r>':'')
         ).join(''));
   return `<w:p><w:pPr>
-    <w:spacing w:line="380" w:lineRule="exact" w:before="${space}" w:after="0"/>
-    ${indent?'<w:ind w:firstLine="480"/>':'<w:ind w:firstLine="0"/>'}
+    <w:spacing w:line="${line}" w:lineRule="exact" w:before="${space}" w:after="0"/>
+    ${leftIndent?`<w:ind w:left="${leftIndent}" w:firstLine="0"/>`:(indent?'<w:ind w:firstLine="480"/>':'<w:ind w:firstLine="0"/>')}
     ${center?'<w:jc w:val="center"/>':'<w:jc w:val="both"/>'}
     <w:rPr><w:rFonts w:ascii="${font}" w:eastAsia="${font}"/>${bold?'<w:b/>':''}<w:sz w:val="${size}"/></w:rPr>
   </w:pPr>${runs}</w:p>`;
@@ -3158,16 +3186,16 @@ function buildDocxXml(){
   blocks.forEach(b=>{
     switch(b.type){
       case 'title':
-        body+=para(b.text,{size:36,bold:true,center:true,indent:false,space:0});
+        body+=para(b.text,{size:36,bold:true,center:true,indent:false,space:0,line:460});
         break;
       case 'h2':
-        body+=para(b.text,{size:24,bold:true,indent:false,space:200});
+        body+=para(b.text,{size:24,bold:true,indent:false,space:260,line:460});
         break;
       case 'blank':
         body+=para('',{size:12,indent:false});
         break;
       case 'footnote':
-        body+=para(b.text,{size:18,indent:false,space:160});
+        body+=para(b.text,{size:18,indent:false,space:220,font:'黑体',line:360});
         break;
       case 'sign':
         /* 签署栏：两列表格定位，避免 tab 在不同 Word 版本错位 */
@@ -3190,18 +3218,23 @@ function buildDocxXml(){
           body += `<w:p><w:pPr><w:spacing w:line="200" w:lineRule="exact"/></w:pPr></w:p>`;
         }
         break;
-      case 'p':
-        body+=para((b.rich||b.text).replace(/(于|在|起|至)(\d{4} 年)/g,'$1$2').replace(/(\d{4} 年 \d{1,2} 月 \d{1,2} 日) ?(在|签订|起)/g,'$1$2'),{size:24,indent:b.indent,space:40});
+      case 'p': {
+        /* 与预览对齐：item 左缩进 2em、sub2 左缩进 2.6em、其余首行缩进 2 字符 */
+        const txt=(b.rich||b.text).replace(/(于|在|起|至)(\d{4} 年)/g,'$1$2').replace(/(\d{4} 年 \d{1,2} 月 \d{1,2} 日) ?(在|签订|起)/g,'$1$2');
+        const li = b.sub2 ? 800 : (b.item ? 620 : 0);
+        const sp = b.ind ? 110 : 40;
+        body+=para(txt,{size:24,indent:b.indent,space:sp,leftIndent:li,line:460});
         break;
+      }
       default:
-        body+=para(b.text,{size:24,indent:b.indent,space:40});
+        body+=para(b.text,{size:24,indent:b.indent,space:40,line:460});
     }
   });
 
   return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
 <w:body>${body}
-<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1111" w:right="1077" w:bottom="1077" w:left="1077" w:header="851" w:footer="992" w:gutter="0"/><w:docGrid w:linePitch="312"/></w:sectPr>
+<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1110" w:right="1080" w:bottom="900" w:left="1080" w:header="851" w:footer="992" w:gutter="0"/><w:docGrid w:linePitch="312"/></w:sectPr>
 </w:body></w:document>`;
 }
 
@@ -3227,7 +3260,7 @@ function exportWord(){
     { name:'word/styles.xml', data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
 <w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="宋体" w:eastAsia="宋体" w:hAnsi="宋体"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:rPrDefault>
-<w:pPrDefault><w:pPr><w:spacing w:line="380" w:lineRule="exact"/></w:pPr></w:pPrDefault></w:docDefaults>
+<w:pPrDefault><w:pPr><w:spacing w:line="460" w:lineRule="exact" w:before="0" w:after="0"/></w:pPr></w:pPrDefault></w:docDefaults>
 <w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>
 </w:styles>` },
     { name:'docProps/core.xml', data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
