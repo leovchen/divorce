@@ -86,11 +86,69 @@ input,select,textarea{font-family:inherit;font-size:13px;color:var(--ink)}
 .tab:hover{color:var(--ink-2)}
 .tab.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
 .tab .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--amber);margin-left:4px;vertical-align:2px}
-.form{flex:1;overflow-y:auto;padding:16px 18px 40px}
+.form{flex:1;overflow-y:auto;padding:16px 18px 40px;position:relative}
 .form::-webkit-scrollbar{width:8px}
 .form::-webkit-scrollbar-thumb{background:#c9d5e6;border-radius:4px}
 .view{display:none}
 .view.on{display:block}
+
+/* ---- 锁定遮罩 ---- */
+.lockmask{
+  position:fixed;inset:0;z-index:999;display:none;
+  background:rgba(14,22,34,.82);backdrop-filter:blur(6px);
+  align-items:center;justify-content:center;padding:20px;
+}
+.lockmask.on{display:flex}
+.lockbox{
+  background:var(--panel);border-radius:12px;padding:26px 22px;width:100%;max-width:320px;
+  box-shadow:0 24px 60px -12px rgba(0,0,0,.4);text-align:center;
+}
+.lockicon{font-size:26px;margin-bottom:8px;opacity:.7}
+.lockbox h3{font-size:16px;font-weight:700;margin-bottom:6px;color:var(--ink)}
+.lockbox p{font-size:11.5px;color:var(--ink-3);line-height:1.65;margin-bottom:14px}
+.lockbox input{
+  width:100%;height:38px;padding:0 11px;border:1px solid var(--line-2);border-radius:7px;
+  font-size:14px;text-align:center;letter-spacing:.14em;margin-bottom:7px;outline:none;
+}
+.lockbox input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(29,95,168,.12)}
+.lockerr{font-size:11px;color:var(--danger);height:16px;margin-bottom:6px}
+
+/* ---- 进度条 ---- */
+.progress{
+  flex:0 0 auto;padding:9px 18px 8px;border-bottom:1px solid var(--line);
+  background:var(--panel);
+}
+.pg-track{height:4px;border-radius:2px;background:#e4ecf6;overflow:hidden}
+.pg-fill{height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .28s ease}
+.pg-meta{display:flex;justify-content:space-between;margin-top:5px;font-size:10.5px;color:var(--ink-3)}
+.pg-pct{font-family:ui-monospace,Consolas,monospace;font-weight:600;color:var(--accent)}
+
+/* ---- 首次引导层 ---- */
+.guide{
+  position:absolute;inset:0;z-index:30;background:rgba(255,255,255,.97);
+  backdrop-filter:blur(3px);display:flex;align-items:flex-start;justify-content:center;
+  padding:28px 22px;overflow-y:auto;
+}
+.guide.hide{display:none}
+.guide-card{max-width:360px;width:100%}
+.guide-card h3{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:7px;letter-spacing:.01em}
+.guide-lead{font-size:12px;color:var(--ink-2);line-height:1.7;margin-bottom:16px}
+.guide-steps{list-style:none;display:flex;flex-direction:column;gap:11px;margin-bottom:18px}
+.guide-steps li{
+  display:flex;flex-direction:column;gap:2px;padding-left:26px;position:relative;
+}
+.guide-steps li::before{
+  counter-increment:g;content:counter(g);
+  position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:50%;
+  background:var(--accent-soft);color:var(--accent);font-size:10.5px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;font-family:ui-monospace,monospace;
+}
+.guide-steps{counter-reset:g}
+.guide-steps b{font-size:12.5px;color:var(--ink);font-weight:600}
+.guide-steps span{font-size:11px;color:var(--ink-3);line-height:1.6}
+.guide-acts{display:flex;gap:8px;margin-bottom:14px}
+.guide-acts .tb-btn{flex:1;height:38px}
+.guide-note{font-size:10.5px;color:var(--ink-3);line-height:1.65;padding-top:11px;border-top:1px solid var(--line)}
 
 /* ---- 字段 ---- */
 .grp{margin-bottom:15px}
@@ -494,7 +552,31 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
       <button class="tab" data-view="v-more">其他</button>
     </nav>
 
+    <!-- 填写进度条 -->
+    <div class="progress" id="progressBar">
+      <div class="pg-track"><div class="pg-fill" id="pgFill"></div></div>
+      <div class="pg-meta"><span id="pgText">已完成 0 / 6 步</span><span class="pg-pct" id="pgPct">0%</span></div>
+    </div>
+
     <div class="form" id="form">
+
+      <!-- 首次引导层 -->
+      <div class="guide" id="guide">
+        <div class="guide-card">
+          <h3>三步完成一份协议</h3>
+          <p class="guide-lead">不必逐项填满。先回答三个问题，系统会自动隐藏不相关的条款。</p>
+          <ol class="guide-steps">
+            <li><b>选情形</b><span>子女几名、有无财产与债务——决定生成哪些章节</span></li>
+            <li><b>填当事人与子女</b><span>身份信息、抚养安排</span></li>
+            <li><b>补财产与约定</b><span>房屋、存款、补偿等，可留空</span></li>
+          </ol>
+          <div class="guide-acts">
+            <button class="tb-btn primary" id="guideStart">开始填写</button>
+            <button class="tb-btn ghost" id="guideDemo">先看示例效果</button>
+          </div>
+          <p class="guide-note">所有内容只保存在本机浏览器，不上传任何服务器。</p>
+        </div>
+      </div>
 
       <!-- ---------- 情形 ---------- -->
       <section class="view on" id="v-scene">
@@ -759,8 +841,8 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
             <div class="f" id="rowSrcParentsAmt" style="display:none"><label for="ctl_parentAmt">父母出资额（元）</label><input data-k="parentAmt" id="ctl_parentAmt" type="number" min="1000" step="1000" placeholder="600000"></div>
 
             <div class="row" id="rowSrcGift" style="display:none">
-              <div class="f"><label for="ctl_giftHolder">原产权人</label>
-                <select data-k="giftHolder" id="ctl_giftHolder"><option value="m">男方</option><option value="f">女方</option></select>
+              <div class="f"><label for="ctl_giftHolder2">原产权人</label>
+                <select data-k="giftHolder2" id="ctl_giftHolder2"><option value="m">男方</option><option value="f">女方</option></select>
               </div>
               <div class="f"><label for="ctl_giftRegistered">转移登记</label>
                 <select data-k="giftRegistered" id="ctl_giftRegistered"><option value="1">已办完加名</option><option value="0">尚未办理</option></select>
@@ -1012,6 +1094,17 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
         </div>
 
         <div class="grp">
+          <div class="grp-t">隐私与安全</div>
+          <div class="switch-row"><span id="lbl_sessionOnly">仅本次使用（关闭页面即清除，不写入本地存储）</span><button type="button" class="sw" data-sw="sessionOnly" role="switch" aria-checked="false" aria-labelledby="lbl_sessionOnly"></button></div>
+          <div class="row">
+            <div class="f"><label for="ctl_lockMin">无操作自动锁定（分钟，0 为关闭）</label><input data-k="lockMin" id="ctl_lockMin" type="number" min="0" step="1" placeholder="15"></div>
+            <div class="f"><label for="ctl_lockPin">锁定口令</label><input data-k="lockPin" id="ctl_lockPin" type="password" placeholder="留空则不启用口令"></div>
+          </div>
+          <div class="hint" style="margin-bottom:9px">开启口令后，锁定状态下需输入口令才能继续填写。<b>口令仅用于本地遮挡，不构成加密；本工具不上传任何数据，但共用设备上的明文存储仍可能被他人读取，建议配合「仅本次使用」。</b></div>
+          <button class="tb-btn" id="btnLockNow" style="width:100%;height:34px">立即锁定</button>
+        </div>
+
+        <div class="grp">
           <div class="grp-t">隐私与免责</div>
           <div class="tip" style="margin-bottom:0">
             <span class="ico">·</span>
@@ -1056,6 +1149,19 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
   </main>
 </div>
 
+<!-- 锁定遮罩 -->
+<div class="lockmask" id="lockMask">
+  <div class="lockbox">
+    <div class="lockicon">🔒</div>
+    <h3>已锁定</h3>
+    <p id="lockMsg">为保护填写内容，页面已自动锁定。</p>
+    <input type="password" id="lockInput" placeholder="输入锁定口令" autocomplete="off">
+    <div class="lockerr" id="lockErr"></div>
+    <button class="tb-btn primary" id="lockUnlock" style="width:100%;height:38px">解锁</button>
+    <button class="tb-btn ghost" id="lockWipe" style="width:100%;height:34px;margin-top:8px">清除全部内容并刷新</button>
+  </div>
+</div>
+
 <!-- 手机端底部双视图切换 -->
 <nav class="mobilebar" id="mobileBar">
   <button class="mb on" data-mv="form">编辑表单</button>
@@ -1074,6 +1180,7 @@ const DEFAULT = {
   _consent:true, _capacity:true, _inland:true,
   giftChild:false, giftChildDesc:'', residence:false, residenceWho:'f', residenceYears:'', residenceCost:'f',
   betrothal:false, betrothalDesc:'', betrothalReturn:false, betrothalReturnDesc:'',
+  sessionOnly:false, lockMin:'15', lockPin:'',
   careHelp:false, damages:false,
   copies:'3',
   reason:'incompatible',
@@ -1082,7 +1189,7 @@ const DEFAULT = {
   mortMain:'m', mortPayer:'owner',
   supportFrom:'m', supportTo:'f', supportDays:30,
   /* 新增 */
-  houseSource:'joint',        // joint | premarital | parents | giftadd
+  houseSource:'joint', giftHolder2:'m',        // joint | premarital | parents | giftadd
   preDownPay:'', preLoan:'', prePaidInt:'', preValue:'', preLeft:'',
   parentSide:'m', parentFull:'1', parentAmt:'',
   giftHolder:'m', giftRegistered:'1',
@@ -1498,14 +1605,14 @@ function buildAgreement(){
         /* 父母出资（解释二第8条口径） */
         const side = S.parentSide==='f'?'女方':'男方';
         const full = S.parentFull==='1';
-        pb += `<p class="item ind">${P()}房屋：坐落于 ${houseHtml()} 的房屋，购房款中${full?`全部由${side}父母出资`:`由${side}父母部分出资${isNum(S.parentAmt)?`，出资额约 ${money(S.parentAmt)} 元`:''}`}，房屋登记在${fen(S.giftHolder||'m')}名下。</p>`;
+        pb += `<p class="item ind">${P()}房屋：坐落于 ${houseHtml()} 的房屋，购房款中${full?`全部由${side}父母出资`:`由${side}父母部分出资${isNum(S.parentAmt)?`，出资额约 ${money(S.parentAmt)} 元`:''}`}，房屋登记在${fen(S.parentSide||'m')}名下。</p>`;
         pb += `<p class="item">双方确认：${full?`该出资系${side}父母对其子女一方的赠与，现约定该房屋归${side}所有`:`该房屋归${side}所有`}${isNum(S.houseComp)?`，由${side}向另一方补偿人民币 ${money(S.houseComp)} 元（大写：${numToCn(S.houseComp)}）`:`，补偿数额${need('父母出资情形下的补偿数额')}`}。补偿款应于离婚登记之日起 ${F('transferDays','w2')} 日内一次性支付完毕。</p>`;
         pb += `<p class="item">双方确认，上述安排系在考虑出资来源与比例、双方共同生活及孕育子女情况、离婚过错、对家庭贡献大小以及房屋市场价格等因素后协商确定，符合《最高人民法院关于适用〈中华人民共和国民法典〉婚姻家庭编的解释（二）》第八条的处理精神，双方对此均无异议。</p>`;
       }
 
       if(src==='giftadd'){
         /* 加名 / 夫妻间赠与（解释二第5条口径） */
-        const holder = fen(S.giftHolder||'m');
+        const holder = fen(S.giftHolder2||'m');
         const done = S.giftRegistered==='1';
         pb += `<p class="item ind">${P()}房屋：坐落于 ${houseHtml()} 的房屋原系${holder}个人财产，${done?'双方已办理不动产转移登记，将该房屋登记为双方共有':'双方曾约定将该房屋加名或转移登记至另一方名下，但截至本协议签署之日尚未办理转移登记'}。现经协商，该房屋归${holder}所有。</p>`;
         pb += `<p class="item">双方确认，就上述房屋由${holder}向另一方补偿${isNum(S.houseComp)?`人民币 ${money(S.houseComp)} 元（大写：${numToCn(S.houseComp)}）`:`，补偿数额${need('加名房产的补偿数额')}`}。补偿款应于离婚登记之日起 ${F('transferDays','w2')} 日内一次性支付完毕；${done?'另一方应协助办理共有份额的注销或转移登记手续。':'另一方应配合办理相关登记手续，或确认不再主张加名。'}</p>`;
@@ -1902,9 +2009,15 @@ function renderDoc({title,head,secs,footer}){
    ======================================================== */
 /* 渲染入口：输入时做轻微防抖，避免逐键整页重排 */
 let _renderTimer=null;
+let _composing=false;
 function renderSoon(){
   if(_renderTimer) clearTimeout(_renderTimer);
+  if(_composing){ return; }        /* 输入法组合期间不重建 DOM，避免打断候选词 */
   _renderTimer=setTimeout(()=>{ _renderTimer=null; render(); }, 90);
+}
+function renderNow(){
+  if(_renderTimer){ clearTimeout(_renderTimer); _renderTimer=null; }
+  render();
 }
 
 function render(){
@@ -1916,10 +2029,11 @@ function render(){
   syncMoneyHints();
   fitPage();
   validate();
-  save();
+  saveSoon();
   updatePages();
   if(window.__syncMobileBadge) window.__syncMobileBadge();
   syncQualify();
+  syncProgress();
 }
 
 /* 页数估算（A4 内容区约 1000px） */
@@ -2165,6 +2279,45 @@ function fullAddr(key){
   if(dist) base += dist;
   if(!base && !detail) return '';
   return base + detail;
+}
+
+/* 填写进度：按六个步骤的必要字段判断完成度 */
+function syncProgress(){
+  const n=+S.childCount||0;
+  /* 完成判定一律要求真实录入，不用默认值凑数 */
+  const steps=[
+    // 1 情形：做过情形选择，或已开始填当事人（示例/导入场景）
+    !!(S._touchedScene || S.m_name || S.f_name),
+    // 2 当事人：双方姓名
+    !!S.m_name && !!S.f_name,
+    // 3 子女：无子女需明确选过；有则填姓名
+    (n===0 ? !!S._touchedChild : !!(children[0] && children[0].name)),
+    // 4 财产：无财产需明确选过；有则填房屋或存款任一
+    (+S.hasProperty!==1 ? !!S._touchedProp : (!!S.houseAddr || isNum(S.depositTotal))),
+    // 5 债务：无债务需明确选过；有则填债权人与金额
+    (+S.hasDebt!==1 ? !!S._touchedDebt : !!(debts[0] && debts[0].creditor && isNum(debts[0].amount))),
+    // 6 其他：登记机关与签署日期
+    !!(S.mp_prov && S.mp_city && S.signDate)
+  ];
+  const done = steps.filter(Boolean).length;
+  const pct = Math.round(done/steps.length*100);
+  const f=document.getElementById('pgFill'), t=document.getElementById('pgText'), pc=document.getElementById('pgPct');
+  if(f) f.style.width = pct+'%';
+  if(t) t.textContent = `已完成 ${done} / ${steps.length} 步`;
+  if(pc) pc.textContent = pct+'%';
+  return {done, steps};
+}
+
+/* 引导层：首次访问显示，点「开始」后记住不再打扰 */
+const GUIDE_KEY='dvg_guide_seen';
+function showGuide(){
+  const g=document.getElementById('guide');
+  if(g) g.classList.remove('hide');
+}
+function hideGuide(remember){
+  const g=document.getElementById('guide');
+  if(g) g.classList.add('hide');
+  if(remember){ try{ localStorage.setItem(GUIDE_KEY,'1'); }catch(e){} }
 }
 
 /* 协议离婚资格自查提示 */
@@ -2488,6 +2641,23 @@ function bindAll(){
         if(k===b){ S[a] = el.value==='f'?'m':'f'; syncOpposite(a,S[a]); }
       });
       /* 过错方决定赔偿方向：男方过错则男赔女，女方过错则女赔男 */
+      /* 房屋来源切换：清空其他分支残留字段，避免生成前后矛盾的段落 */
+      /* 记录用户已操作过的区块，用于进度判定 */
+      if(['childCount','hasProperty','hasDebt','hasMortgage'].includes(k)) S._touchedScene=1;
+      if(k==='childCount'||k==='custodyMode') S._touchedChild=1;
+      if(['hasProperty','houseSource','houseOwner'].includes(k)) S._touchedProp=1;
+      if(k==='hasDebt') S._touchedDebt=1;
+
+      if(k==='houseSource'){
+        const branch = {
+          joint:      ['prePaidInt','preValue','preLeft','parentSide','parentFull','parentAmt','giftHolder','giftRegistered','giftHolder2'],
+          premarital: ['parentSide','parentFull','parentAmt','giftRegistered','giftHolder2'],
+          parents:    ['prePaidInt','preValue','preLeft','giftRegistered','giftHolder2'],
+          giftadd:    ['prePaidInt','preValue','preLeft','parentSide','parentFull','parentAmt']
+        };
+        (branch[el.value]||[]).forEach(f=>{ S[f]=''; });
+      }
+
       if(k==='faultSide'){
         if(S.faultSide==='m'){ S.damageFrom='m'; S.damageTo='f'; }
         else if(S.faultSide==='f'){ S.damageFrom='f'; S.damageTo='m'; }
@@ -2508,6 +2678,11 @@ function bindAll(){
       const b=e.target.closest('button');
       const k=seg.dataset.seg;
       S[k]=isNaN(+b.dataset.val)?b.dataset.val:+b.dataset.val;
+      /* 进度标记 */
+      if(['childCount','hasProperty','hasDebt','hasMortgage'].includes(k)) S._touchedScene=1;
+      if(['childCount','custodyMode'].includes(k)) S._touchedChild=1;
+      if(['hasProperty','houseSource'].includes(k)) S._touchedProp=1;
+      if(k==='hasDebt') S._touchedDebt=1;
       syncSegs(); syncConditional();
       if(k==='childCount'||k==='custodyMode') buildChildRows();
       render();
@@ -2667,6 +2842,87 @@ function bindAll(){
     }
   });
 
+  /* 引导层按钮 */
+  document.getElementById('guideStart').addEventListener('click',()=>{
+    hideGuide(true);
+    document.querySelector('.tab[data-view="v-scene"]').click();
+  });
+  document.getElementById('guideDemo').addEventListener('click',()=>{
+    hideGuide(true);
+    fillDemo();
+  });
+
+  /* 首次访问：显示引导；已有保存数据则跳过 */
+  try{
+    const hasSaved = !!localStorage.getItem(LS_KEY);
+    const seen = localStorage.getItem(GUIDE_KEY)==='1';
+    if(!seen && !hasSaved) showGuide();
+    else hideGuide(false);
+  }catch(e){ hideGuide(false); }
+
+  /* ===== 无操作自动锁定 ===== */
+  let _idleTimer=null, _locked=false;
+  const lockMask=document.getElementById('lockMask');
+  const lockInput=document.getElementById('lockInput');
+  const lockErr=document.getElementById('lockErr');
+
+  function doLock(reason){
+    if(_locked) return;
+    _locked=true;
+    const hasPin = !!S.lockPin;
+    document.getElementById('lockMsg').textContent = hasPin
+      ? '为保护填写内容，页面已自动锁定。请输入锁定口令继续。'
+      : '为保护填写内容，页面已自动锁定。';
+    lockInput.style.display = hasPin ? 'block' : 'none';
+    lockMask.classList.add('on');
+    if(hasPin){ setTimeout(()=>lockInput.focus(), 60); }
+  }
+  function doUnlock(){
+    if(S.lockPin && lockInput.value!==S.lockPin){
+      lockErr.textContent='口令不正确';
+      lockInput.value=''; lockInput.focus();
+      return;
+    }
+    _locked=false; lockErr.textContent=''; lockInput.value='';
+    lockMask.classList.remove('on');
+    resetIdle();
+  }
+  function resetIdle(){
+    if(_idleTimer) clearTimeout(_idleTimer);
+    const m = +S.lockMin;
+    if(!m || m<=0) return;
+    _idleTimer=setTimeout(()=>doLock('idle'), m*60*1000);
+  }
+  document.getElementById('lockUnlock').addEventListener('click',doUnlock);
+  lockInput.addEventListener('keydown',e=>{ if(e.key==='Enter') doUnlock(); });
+  document.getElementById('lockWipe').addEventListener('click',()=>{
+    try{ localStorage.removeItem(LS_KEY); }catch(e){}
+    location.reload();
+  });
+  document.getElementById('btnLockNow').addEventListener('click',()=>{
+    doLock('manual');
+    if(!S.lockPin) lockMask.classList.add('on');
+  });
+  ['mousedown','keydown','touchstart','scroll'].forEach(ev=>{
+    document.addEventListener(ev,()=>{ if(!_locked) resetIdle(); }, {passive:true});
+  });
+  resetIdle();
+
+  /* 输入法组合态：组合期间不重建 DOM，组合结束再渲染 */
+  document.addEventListener('compositionstart', e=>{
+    if(e.target.matches('input,textarea')) _composing=true;
+  }, true);
+  document.addEventListener('compositionend', e=>{
+    if(e.target.matches('input,textarea')){
+      _composing=false;
+      renderSoon();
+    }
+  }, true);
+
+  /* 页面隐藏时立即落盘，避免防抖期间关页丢数据 */
+  window.addEventListener('pagehide',()=>{ if(_saveTimer){ clearTimeout(_saveTimer); _saveTimer=null; save(); } });
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden && _saveTimer){ clearTimeout(_saveTimer); _saveTimer=null; save(); } });
+
   document.getElementById('btnWord').addEventListener('click',exportWord);
   document.getElementById('btnDemo').addEventListener('click',fillDemo);
   document.getElementById('btnReset').addEventListener('click',()=>{
@@ -2683,8 +2939,15 @@ function bindAll(){
 /* ========================================================
    存取
    ======================================================== */
+let _saveTimer=null;
+function saveSoon(){
+  if(_saveTimer) clearTimeout(_saveTimer);
+  _saveTimer=setTimeout(()=>{ _saveTimer=null; save(); }, 700);
+}
 function save(){
   try{
+    /* 仅本次使用模式：不写本地存储 */
+    if(S.sessionOnly){ localStorage.removeItem(LS_KEY); return; }
     localStorage.setItem(LS_KEY, JSON.stringify({S,children,debts}));
   }catch(e){}
 }
@@ -2811,7 +3074,7 @@ function buildDocxBody(){
       } else if(tag==='p'){
         if(el.classList.contains('footnote')) out.push({type:'footnote', text:el.textContent});
         else if(parseFloat(el.style.height||'0')>0) out.push({type:'blank'});
-        else out.push({type:'p', text:el.textContent, indent:!el.classList.contains('flat') && !el.classList.contains('party') && !el.classList.contains('item'), item:el.classList.contains('item')||el.classList.contains('sub2')});
+        else out.push({type:'p', text:el.textContent, rich:richText(el), indent:!el.classList.contains('flat') && !el.classList.contains('party') && !el.classList.contains('item'), item:el.classList.contains('item')||el.classList.contains('sub2')});
       } else if(tag==='div' && el.classList.contains('sign')){
         const kids=[...el.children];
         const left=kids[0]?kids[0].innerText.trim():'';
@@ -2826,12 +3089,61 @@ function buildDocxBody(){
   return out;
 }
 
+/* 提取段落文本并保留加粗信息：<b>…</b> 标记 */
+function richText(el){
+  let out='';
+  const walk=(node)=>{
+    for(const n of node.childNodes){
+      if(n.nodeType===3){ out += n.nodeValue; }
+      else if(n.nodeType===1){
+        const tag=n.tagName.toLowerCase();
+        if(tag==='br'){ out += '\n'; }
+        else if(tag==='b'||tag==='strong'){
+          const inner=n.textContent;
+          if(inner.trim()) out += '<b>'+inner+'</b>'; else out += inner;
+        }
+        else if(tag==='span'){
+          /* 待确认占位：保留可见文字 */
+          out += n.textContent;
+        }
+        else { walk(n); }
+      }
+    }
+  };
+  walk(el);
+  return out;
+}
+
+/* 把带 <b></b> 标记的文本拆成 Word run 序列 */
+function richRuns(text,{size=24,bold=false,font='宋体'}={}){
+  if(text==='') return '<w:r><w:t xml:space="preserve"> </w:t></w:r>';
+  const parts=[];
+  const re=/<b>([\s\S]*?)<\/b>/g;
+  let last=0, m;
+  while((m=re.exec(text))!==null){
+    if(m.index>last) parts.push({t:text.slice(last,m.index), b:bold});
+    parts.push({t:m[1], b:true});
+    last=re.lastIndex;
+  }
+  if(last<text.length) parts.push({t:text.slice(last), b:bold});
+
+  return parts.map((p,i)=>
+    p.t.split('\n').map((line,j)=>
+      `<w:r><w:rPr><w:rFonts w:ascii="${font}" w:eastAsia="${font}" w:hAnsi="${font}"/>${p.b?'<w:b/>':''}<w:sz w:val="${size}"/><w:szCs w:val="${size}"/></w:rPr><w:t xml:space="preserve">${xmlEsc(line)}</w:t></w:r>`+
+      (j<p.t.split('\n').length-1?'<w:r><w:br/></w:r>':'')
+    ).join('')
+  ).join('');
+}
+
 function para(text,{size=24,bold=false,center=false,indent=true,space=0,font='宋体'}={}){
-  const runs = text==='' ? '<w:r><w:t xml:space="preserve"> </w:t></w:r>'
-    : text.split('\n').map((line,i)=>
-        `<w:r><w:rPr><w:rFonts w:ascii="${font}" w:eastAsia="${font}" w:hAnsi="${font}"/>${bold?'<w:b/>':''}<w:sz w:val="${size}"/><w:szCs w:val="${size}"/></w:rPr><w:t xml:space="preserve">${xmlEsc(line)}</w:t></w:r>`+
-        (i<text.split('\n').length-1?'<w:r><w:br/></w:r>':'')
-      ).join('');
+  /* 文本含 <b></b> 标记时按 run 拆分，保留加粗 */
+  const runs = /<b>[\s\S]*?<\/b>/.test(text)
+    ? richRuns(text,{size,bold,font})
+    : (text==='' ? '<w:r><w:t xml:space="preserve"> </w:t></w:r>'
+      : text.split('\n').map((line,i)=>
+          `<w:r><w:rPr><w:rFonts w:ascii="${font}" w:eastAsia="${font}" w:hAnsi="${font}"/>${bold?'<w:b/>':''}<w:sz w:val="${size}"/><w:szCs w:val="${size}"/></w:rPr><w:t xml:space="preserve">${xmlEsc(line)}</w:t></w:r>`+
+          (i<text.split('\n').length-1?'<w:r><w:br/></w:r>':'')
+        ).join(''));
   return `<w:p><w:pPr>
     <w:spacing w:line="380" w:lineRule="exact" w:before="${space}" w:after="0"/>
     ${indent?'<w:ind w:firstLine="480"/>':'<w:ind w:firstLine="0"/>'}
@@ -2858,16 +3170,28 @@ function buildDocxXml(){
         body+=para(b.text,{size:18,indent:false,space:160});
         break;
       case 'sign':
-        body+=`<w:p><w:pPr><w:tabs><w:tab w:val="left" w:pos="4600"/></w:tabs><w:spacing w:line="380" w:lineRule="exact" w:before="400"/></w:pPr>`
-          + `<w:r><w:rPr><w:rFonts w:eastAsia="宋体"/><w:sz w:val="24"/></w:rPr><w:t xml:space="preserve">${xmlEsc(b.left.split('\n')[0]||'')}</w:t></w:r>`
-          + `<w:r><w:tab/></w:r>`
-          + `<w:r><w:rPr><w:rFonts w:eastAsia="宋体"/><w:sz w:val="24"/></w:rPr><w:t xml:space="preserve">${xmlEsc(b.right.split('\n')[0]||'')}</w:t></w:r>`
-          + `</w:p>`;
-        (b.left.split('\n').slice(1)).forEach(l=>{ if(l.trim()) body+=para(l,{indent:false,space:220}); });
-        (b.right.split('\n').slice(1)).forEach(l=>{ if(l.trim()) body+=para('　　'+l,{indent:false}); });
+        /* 签署栏：两列表格定位，避免 tab 在不同 Word 版本错位 */
+        {
+          const leftLs  = b.left.split('\n').filter(l=>l.trim());
+          const rightLs = b.right.split('\n').filter(l=>l.trim());
+          const maxN = Math.max(leftLs.length, rightLs.length);
+          const cellPara = (txt)=>`<w:p><w:pPr><w:spacing w:line="380" w:lineRule="exact" w:before="120" w:after="0"/><w:ind w:firstLine="0"/></w:pPr>`
+            + `<w:r><w:rPr><w:rFonts w:ascii="宋体" w:eastAsia="宋体" w:hAnsi="宋体"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">${xmlEsc(txt||' ')}</w:t></w:r></w:p>`;
+          let rows='';
+          for(let i=0;i<maxN;i++){
+            rows += `<w:tr><w:tc><w:tcPr><w:tcW w:w="4590" w:type="dxa"/></w:tcPr>${cellPara(leftLs[i]||'')}</w:tc>`
+                 +  `<w:tc><w:tcPr><w:tcW w:w="4590" w:type="dxa"/></w:tcPr>${cellPara(rightLs[i]||'')}</w:tc></w:tr>`;
+          }
+          body += `<w:tbl><w:tblPr><w:tblW w:w="9180" w:type="dxa"/><w:tblLayout w:type="fixed"/>`
+               +  `<w:tblBorders><w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/>`
+               +  `<w:insideH w:val="none"/><w:insideV w:val="none"/></w:tblBorders>`
+               +  `<w:tblCellMar><w:left w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tblCellMar></w:tblPr>`
+               +  rows + `</w:tbl>`;
+          body += `<w:p><w:pPr><w:spacing w:line="200" w:lineRule="exact"/></w:pPr></w:p>`;
+        }
         break;
       case 'p':
-        body+=para(b.text.replace(/(于|在|起|至)(\d{4} 年)/g,'$1$2').replace(/(\d{4} 年 \d{1,2} 月 \d{1,2} 日) ?(在|签订|起)/g,'$1$2'),{size:24,indent:b.indent,space:40});
+        body+=para((b.rich||b.text).replace(/(于|在|起|至)(\d{4} 年)/g,'$1$2').replace(/(\d{4} 年 \d{1,2} 月 \d{1,2} 日) ?(在|签订|起)/g,'$1$2'),{size:24,indent:b.indent,space:40});
         break;
       default:
         body+=para(b.text,{size:24,indent:b.indent,space:40});
@@ -2989,6 +3313,7 @@ function fillDemo(){
     if(pSel){ fillProvSelect(pSel, S[prefix+'_prov']); }
     if(cSel){ fillCitySelect(cSel, S[prefix+'_prov'], S[prefix+'_city']); }
   });
+  S._touchedScene=1; S._touchedChild=1; S._touchedProp=1; S._touchedDebt=1;
   // 日期 / 民族选择器回写
   syncDateSelects();
   syncMonthSelects();
